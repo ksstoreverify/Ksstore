@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KS Store Verify - Admin Console</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f6f8;color:#111}
+header{background:#0f172a;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:20px} header span{background:#22c55e;padding:5px 10px;border-radius:20px;font-size:12px}
+.wrap{padding:16px;max-width:1000px;margin:auto}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card h3{margin:0;font-size:28px} .card p{margin:4px 0 0;color:#666;font-size:13px}
+.search{background:#fff;padding:12px;border-radius:12px;display:flex;gap:8px;margin-bottom:12px}
+input,select{padding:11px;border:1px solid #ddd;border-radius:8px;width:100%;font-size:15px}
+button{padding:11px 14px;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+.btn-green{background:#16a34a;color:#fff} .btn-red{background:#dc2626;color:#fff}
+.btn-dark{background:#0f172a;color:#fff} .btn-grey{background:#e5e7eb}
+table{width:100%;background:#fff;border-radius:12px;overflow:hidden;border-collapse:collapse}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;font-size:14px}
+.badge{padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
+.pending{background:#fef3c7;color:#92400e} .approved{background:#dcfce7;color:#166534} .rejected{background:#fee2e2;color:#991b1b}
+@media(max-width:600px){.cards{grid-template-columns:1fr 1fr} table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><b>KS STORE VERIFY 👑 Admin</b><span>● LIVE ADMIN</span></header>
+<div class="wrap">
+<div class="cards">
+<div class="card"><h3 id="total">0</h3><p>Total Stores</p></div>
+<div class="card"><h3 id="pend">0</h3><p>Pending Review</p></div>
+<div class="card"><h3 id="appr">0</h3><p>Approved Stores</p></div>
+</div>
+<div class="search">
+<input id="q" placeholder="Search store name / owner / location..." oninput="render()">
+<select id="filter" onchange="render()"><option value="All">All Status</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select>
+</div>
+<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px">
+<b>Add New Store Manually</b><br><br>
+<input id="name" placeholder="Store Name e.g. Ada Fashion Hub">
+<input id="owner" placeholder="Owner Name" style="margin-top:8px">
+<input id="loc" placeholder="Location e.g. Lagos, Ikeja" style="margin-top:8px">
+<button class="btn-dark" style="margin-top:10px;width:100%" onclick="addStore()">+ Add Store</button>
+</div>
+<table><thead><tr><th>Store</th><th>Location</th><th>Status</th><th>Action</th></tr></thead><tbody id="list"></tbody></table>
+<p style="text-align:center;color:#888;font-size:13px;margin-top:16px">KS Store Verify • Admin Console • ksstore-0edh.netlify.app/admin.html</p>
+</div>
+<script>
+let stores = JSON.parse(localStorage.getItem('ks_stores')||'[]');
+if(stores.length===0){
+stores=[
+{name:"Ada Fashion Hub",owner:"Ada O.",loc:"Lagos, Ikeja",status:"Pending"},
+{name:"Chuks Electronics",owner:"Chuks E.",loc:"Lagos, Computer Village",status:"Pending"},
+{name:"Mama Nkechi Foods",owner:"Nkechi A.",loc:"Abuja, Wuse",status:"Approved"},
+{name:"Tunde Phones",owner:"Tunde B.",loc:"Lagos, Lekki",status:"Pending"}];
+save();
+}
+function save(){localStorage.setItem('ks_stores',JSON.stringify(stores));}
+function addStore(){
+let n=document.getElementById('name').value.trim();
+let o=document.getElementById('owner').value.trim();
+let l=document.getElementById('loc').value.trim();
+if(!n){alert('Enter store name');return;}
+stores.unshift({name:n,owner:o||'--',loc:l||'--',status:'Pending'});save();render();
+document.getElementById('name').value='';document.getElementById('owner').value='';document.getElementById('loc').value='';
+alert('Store added!');
+}
+function setStatus(i,s){stores[i].status=s;save();render();}
+function delStore(i){if(confirm('Delete this store?')){stores.splice(i,1);save();render();}}
+function render(){
+let q=document.getElementById('q').value.toLowerCase();
+let f=document.getElementById('filter').value;
+document.getElementById('total').innerText=stores.length;
+document.getElementById('pend').innerText=stores.filter(s=>s.status==='Pending').length;
+document.getElementById('appr').innerText=stores.filter(s=>s.status==='Approved').length;
+let html='';
+stores.forEach((s,i)=>{
+if(f!=='All' && s.status!==f) return;
+if(q && !(s.name+s.owner+s.loc).toLowerCase().includes(q)) return;
+let cls=s.status==='Pending'?'pending':s.status==='Approved'?'approved':'rejected';
+html+=`<tr><td><b>${s.name}</b><br><small>${s.owner}</small></td><td>${s.loc}</td><td><span class="badge ${cls}">${s.status}</span></td><td><button class="btn-green" onclick="setStatus(${i},'Approved')">Approve</button> <button class="btn-red" onclick="setStatus(${i},'Rejected')">Reject</button> <button class="btn-grey" onclick="delStore(${i})">🗑️</button></td></tr>`;
+});
+document.getElementById('list').innerHTML=html||'<tr><td colspan="4" style="text-align:center">No stores found</td></tr>';
+}
+render();
+</script>
+</body>
+</html>
