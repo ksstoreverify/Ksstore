@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#080d1d">
+
+<title>KS STORE VERIFY | Digital Services Made Simple</title>
+
+<meta name="description" content="KS STORE VERIFY - Your trusted digital services marketplace for virtual numbers, airtime, data, Telegram services, gift cards and more.">
+
+<style>
+
+:root {
+
+    --bg: #080d1d;
+
+    --card: #111b32;
+
+    --card2: #172440;
+
+    --blue: #5688ff;
+
+    --purple: #916dff;
+
+    --cyan: #42d9e9;
+
+    --green: #40d6a0;
+
+    --white: #ffffff;
+
+    --muted: #a5b2ca;
+
+    --border: rgba(255,255,255,.09);
+
+}
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+
+        radial-gradient(circle at 80% 5%, rgba(86,136,255,.15), transparent 30%),
+
+        radial-gradient(circle at 10% 35%, rgba(145,109,255,.12), transparent 30%),
+
+        var(--bg);
+
+    color: var(--white);
+
+    line-height: 1.6;
+
+}
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+.container {
+
+    width: 90%;
+
+    max-width: 1150px;
+
+    margin: auto;
+
+}
+
+/* NAVIGATION */
+
+header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    background: rgba(8,13,29,.94);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+nav {
+
+    min-height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+}
+
+.logo-icon {
+
+    width: 40px;
+
+    height: 40px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(135deg,var(--blue),var(--purple));
+
+    box-shadow: 0 5px 25px rgba(86,136,255,.3);
+
+}
+
+.nav-links {
+
+    display: flex;
+
+    gap: 28px;
+
+    align-items: center;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+.nav-links a:hover {
+
+    color: white;
+
+}
+
+.nav-buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+
+}
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 12px 19px;
+
+    border-radius: 11px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    transition: .25s;
+
+    border: 1px solid transparent;
+
+    cursor: pointer;
+
+}
+
+.btn:hover {
+
+    transform: translateY(-3px);
+
+}
+
+.primary {
+
+    background: linear-gradient(110deg,var(--blue),var(--purple));
+
+    color: white;
+
+    box-shadow: 0 8px 25px rgba(86,136,255,.25);
+
+}
+
+.secondary {
+
+    border-color: var(--border);
+
+    background: rgba(255,255,255,.04);
+
+}
+
+.menu-button {
+
+    display: none;
+
+    color: white;
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    padding: 9px 12px;
+
+    border-radius: 9px;
+
+    font-size: 19px;
+
+}
+
+/* HERO */
+
+.hero {
+
+    min-height: 620px;
+
+    display: grid;
+
+    grid-template-columns: 1.1fr .9fr;
+
+    align-items: center;
+
+    gap: 45px;
+
+    padding: 80px 0;
+
+}
+
+.badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 8px 14px;
+
+    background: rgba(86,136,255,.1);
+
+    border: 1px solid rgba(86,136,255,.3);
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    color: #c5d5ff;
+
+    font-weight: bold;
+
+}
+
+.online-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    background: var(--green);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 5px rgba(64,214,160,.12);
+
+}
+
+.hero h1 {
+
+    font-size: clamp(42px,6vw,67px);
+
+    line-height: 1.08;
+
+    letter-spacing: -2px;
+
+    margin: 25px 0;
+
+}
+
+.gradient-text {
+
+    background: linear-gradient(100deg,#91b5ff,#a18aff,#52d9e9);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+.hero-description {
+
+    max-width: 550px;
+
+    font-size: 16px;
+
+    color: var(--muted);
+
+    line-height: 1.9;
+
+}
+
+.hero-buttons {
+
+    display: flex;
+
+    gap: 13px;
+
+    flex-wrap: wrap;
+
+    margin-top: 30px;
+
+}
+
+.hero-visual {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    min-height: 420px;
+
+}
+
+.glow {
+
+    position: absolute;
+
+    width: 320px;
+
+    height: 320px;
+
+    border-radius: 50%;
+
+    background: rgba(86,136,255,.14);
+
+    filter: blur(30px);
+
+}
+
+.dashboard-preview {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 430px;
+
+    padding: 23px;
+
+    border: 1px solid rgba(255,255,255,.13);
+
+    border-radius: 23px;
+
+    background: linear-gradient(145deg,#192847,#101a30);
+
+    box-shadow: 0 25px 70px rgba(0,0,0,.4);
+
+    transform: rotate(-2deg);
+
+}
+
+.preview-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+
+    font-weight: bold;
+
+}
+
+.live-label {
+
+    color: var(--green);
+
+    font-size: 11px;
+
+}
+
+.balance-card {
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(120deg,rgba(86,136,255,.3),rgba(145,109,255,.2));
+
+    border: 1px solid rgba(255,255,255,.1);
+
+}
+
+.balance-card small {
+
+    color: #c5d2e9;
+
+}
+
+.balance-card h2 {
+
+    font-size: 30px;
+
+    margin: 5px 0;
+
+}
+
+.preview-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin: 15px 0;
+
+}
+
+.preview-box {
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.05);
+
+    border: 1px solid var(--border);
+
+}
+
+.preview-box small {
+
+    color: var(--muted);
+
+}
+
+.preview-box strong {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 15px;
+
+}
+
+.activity-box {
+
+    padding: 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+}
+
+.activity-box h4 {
+
+    font-size: 12px;
+
+    margin-bottom: 12px;
+
+}
+
+.activity-row {
+
+    display: flex;
+
+    gap: 10px;
+
+    padding: 9px 0;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 12px;
+
+}
+
+.activity-icon {
+
+    width: 28px;
+
+    height: 28px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: rgba(64,214,160,.13);
+
+    color: var(--green);
+
+    border-radius: 9px;
+
+}
+
+.activity-row small {
+
+    display: block;
+
+    color: var(--muted);
+
+}
+
+/* GENERAL SECTIONS */
+
+section {
+
+    padding: 75px 0;
+
+}
+
+.section-heading {
+
+    text-align: center;
+
+    max-width: 680px;
+
+    margin: 0 auto 40px;
+
+}
+
+.section-heading span {
+
+    color: #91adff;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+.section-heading h2 {
+
+    font-size: clamp(29px,4vw,42px);
+
+    margin: 12px 0;
+
+    letter-spacing: -1px;
+
+}
+
+.section-heading p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+/* SERVICES */
+
+.services-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    gap: 17px;
+
+}
+
+.service-card {
+
+    padding: 23px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 17px;
+
+    background: linear-gradient(145deg,#14213c,#101a30);
+
+    transition: .25s;
+
+}
+
+.service-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: rgba(86,136,255,.5);
+
+    background: var(--card2);
+
+}
+
+.service-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 13px;
+
+    background: rgba(86,136,255,.15);
+
+    font-size: 21px;
+
+    margin-bottom: 16px;
+
+}
+
+.service-card h3 {
+
+    font-size: 15px;
+
+    margin-bottom: 7px;
+
+}
+
+.service-card p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+/* HOW IT WORKS */
+
+.steps {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 18px;
+
+}
+
+.step-card {
+
+    padding: 26px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 17px;
+
+    background: rgba(255,255,255,.025);
+
+}
+
+.step-number {
+
+    color: #91adff;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+}
+
+.step-card h3 {
+
+    margin: 13px 0 8px;
+
+}
+
+.step-card p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+/* PLATFORM FEATURES */
+
+.feature-panel {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 35px;
+
+    align-items: center;
+
+    padding: 35px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    background: linear-gradient(120deg,#192b4e,#111b32);
+
+}
+
+.feature-panel h2 {
+
+    font-size: 34px;
+
+    line-height: 1.2;
+
+    margin: 12px 0;
+
+}
+
+.feature-panel p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin-bottom: 22px;
+
+}
+
+.feature-list {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+}
+
+.feature-item {
+
+    padding: 15px;
+
+    background: rgba(255,255,255,.05);
+
+    border-radius: 12px;
+
+    font-size: 12px;
+
+}
+
+.check {
+
+    color: var(--green);
+
+    margin-right: 6px;
+
+}
+
+/* CTA */
+
+.cta-panel {
+
+    text-align: center;
+
+    padding: 60px 25px;
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(86,136,255,.2);
+
+    background: radial-gradient(ellipse at top,rgba(86,136,255,.2),transparent 65%),#111b32;
+
+}
+
+.cta-panel h2 {
+
+    font-size: clamp(28px,4vw,40px);
+
+    margin-bottom: 12px;
+
+}
+
+.cta-panel p {
+
+    color: var(--muted);
+
+    margin-bottom: 25px;
+
+}
+
+/* FOOTER */
+
+footer {
+
+    border-top: 1px solid var(--border);
+
+    padding: 30px 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+.footer-content {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+}
+
+.footer-links {
+
+    display: flex;
+
+    gap: 20px;
+
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .services-grid {
+
+        grid-template-columns: repeat(2,1fr);
+
+    }
+
+    .feature-panel {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+@media(max-width:650px) {
+
+    .container {
+
+        width: 92%;
+
+    }
+
+    .nav-links {
+
+        display: none;
+
+        position: absolute;
+
+        top: 76px;
+
+        left: 0;
+
+        width: 100%;
+
+        padding: 20px;
+
+        background: #101a30;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .nav-links.open {
+
+        display: flex;
+
+    }
+
+    .menu-button {
+
+        display: block;
+
+    }
+
+    .nav-buttons .secondary {
+
+        display: none;
+
+    }
+
+    .hero {
+
+        padding: 55px 0;
+
+    }
+
+    .hero h1 {
+
+        font-size: 43px;
+
+    }
+
+    .hero-visual {
+
+        min-height: 350px;
+
+    }
+
+    .dashboard-preview {
+
+        transform: none;
+
+    }
+
+    .services-grid {
+
+        gap: 10px;
+
+    }
+
+    .service-card {
+
+        padding: 15px;
+
+    }
+
+    .steps {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .feature-panel {
+
+        padding: 22px;
+
+    }
+
+    .feature-list {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    .footer-content {
+
+        flex-direction: column;
+
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    * {
+
+        transition: none !important;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<a href="index.html" class="logo">
+
+    <span class="logo-icon">KS</span>
+
+    <span>KS STORE VERIFY</span>
+
+</a>
+
+<div class="nav-links" id="navLinks">
+
+    <a href="#services">Services</a>
+
+    <a href="#how">How It Works</a>
+
+    <a href="#features">Why KS STORE</a>
+
+</div>
+
+<div class="nav-buttons">
+
+    <a href="login.html" class="btn secondary">Log In</a>
+
+    <a href="register.html" class="btn primary">Create Account →</a>
+
+    <button class="menu-button" id="menuButton" type="button" aria-label="Open menu">☰</button>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="container">
+
+<div class="hero">
+
+<div>
+
+<div class="badge">
+
+    <span class="online-dot"></span>
+
+    YOUR DIGITAL SERVICES HUB
+
+</div>
+
+<h1>
+
+    Everything Digital.<br>
+
+    <span class="gradient-text">One Smarter Place.</span>
+
+</h1>
+
+<p class="hero-description">
+
+Access digital products and everyday services through one simple platform.
+
+Manage your orders, track deliveries and keep your transactions together
+
+in one secure account.
+
+</p>
+
+<div class="hero-buttons">
+
+    <a href="register.html" class="btn primary">Get Started →</a>
+
+    <a href="#services" class="btn secondary">Explore Services</a>
+
+</div>
+
+</div>
+
+<div class="hero-visual">
+
+<div class="glow"></div>
+
+<div class="dashboard-preview">
+
+<div class="preview-header">
+
+    <span>Account Overview</span>
+
+    <span class="live-label">● LIVE-READY</span>
+
+</div>
+
+<div class="balance-card">
+
+    <small>Wallet Balance</small>
+
+    <h2>₦ — — —</h2>
+
+    <small>Sign in to view your balance</small>
+
+</div>
+
+<div class="preview-grid">
+
+<div class="preview-box">
+
+    <small>My Orders</small>
+
+    <strong>Track Orders</strong>
+
+</div>
+
+<div class="preview-box">
+
+    <small>Transactions</small>
+
+    <strong>View History</strong>
+
+</div>
+
+</div>
+
+<div class="activity-box">
+
+<h4>ACTIVITY PREVIEW</h4>
+
+<div class="activity-row">
+
+    <span class="activity-icon">✓</span>
+
+    <div>
+
+        Order Updates
+
+        <small>Follow your order progress</small>
+
+    </div>
+
+</div>
+
+<div class="activity-row">
+
+    <span class="activity-icon">↗</span>
+
+    <div>
+
+        Digital Delivery
+
+        <small>View your delivered products</small>
+
+    </div>
+
+</div>
+
+<div class="activity-row">
+
+    <span class="activity-icon">✉</span>
+
+    <div>
+
+        Email Notifications
+
+        <small>Receive important updates</small>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="container">
+
+<div class="section-heading">
+
+    <span>OUR SERVICES</span>
+
+    <h2>Digital Services in One Place</h2>
+
+    <p>Explore the service categories planned for KS STORE VERIFY.
+
+    Product availability depends on supported providers.</p>
+
+</div>
+
+<div class="services-grid">
+
+<div class="service-card">
+
+    <div class="service-icon">📱</div>
+
+    <h3>Virtual Numbers & OTP</h3>
+
+    <p>Supported virtual numbers and incoming verification messages.</p>
+
+</div>
+
+<div class="service-card">
+
+    <div class="service-icon">✉️</div>
+
+    <h3>Temporary Email</h3>
+
+    <p>Temporary email services from supported providers.</p>
+
+</div>
+
+<div class="service-card">
+
+    <div class="service-icon">⚡</div>
+
+    <h3>Airtime & Data</h3>
+
+    <p>Mobile top-ups and data plans across supported networks.</p>
+
+</div>
+
+<div class="service-card">
+
+    <div class="service-icon">💡</div>
+
+    <h3>Electricity Bills</h3>
+
+    <p>Supported prepaid and postpaid electricity payments.</p>
+
+</div>
+
+<div class="service-card">
+
+    <div class="service-icon">📺</div>
+
+    <h3>Cable TV</h3>
+
+    <p>Subscriptions for supported television providers.</p>
+
+</div>
+
+<div class="service-card">
+
+    <div class="service-icon">⭐</div>
+
+    <h3>Telegram Services</h3>
+
+    <p>Telegram Stars, Premium and eligible verification services.</p>
+
+</div>
+
+<div class="service-card">
+
+    <div class="service-icon">🎮</div>
+
+    <h3>Gift Cards & Gaming</h3>
+
+    <p>Digital gift cards, gaming pins and vouchers where available.</p>
+
+</div>
+
+<div class="service-card">
+
+    <div class="service-icon">🧩</div>
+
+    <h3>Software Licences</h3>
+
+    <p>Software licences and other supported digital products.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="how">
+
+<div class="container">
+
+<div class="section-heading">
+
+    <span>GETTING STARTED</span>
+
+    <h2>Three Simple Steps</h2>
+
+    <p>A simple journey from creating an account to receiving your order.</p>
+
+</div>
+
+<div class="steps">
+
+<div class="step-card">
+
+    <span class="step-number">01 / CREATE ACCOUNT</span>
+
+    <h3>Join KS STORE VERIFY</h3>
+
+    <p>Register with your details and securely access your customer account.</p>
+
+</div>
+
+<div class="step-card">
+
+    <span class="step-number">02 / CHOOSE & PAY</span>
+
+    <h3>Select Your Service</h3>
+
+    <p>Choose an available product, review the price and complete payment.</p>
+
+</div>
+
+<div class="step-card">
+
+    <span class="step-number">03 / TRACK & RECEIVE</span>
+
+    <h3>Get Your Delivery</h3>
+
+    <p>Track your order in your dashboard and receive successfully fulfilled digital products.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section id="features">
+
+<div class="container">
+
+<div class="feature-panel">
+
+<div>
+
+    <span class="step-number">BUILT AROUND YOUR ACCOUNT</span>
+
+    <h2>
+
+        Your Orders.<br>
+
+        Your Updates.<br>
+
+        Your Control.
+
+    </h2>
+
+    <p>
+
+    KS STORE VERIFY is being built around a secure customer dashboard
+
+    with clear order tracking and useful account tools.
+
+    </p>
+
+    <a href="register.html" class="btn primary">Create Your Account →</a>
+
+</div>
+
+<div class="feature-list">
+
+<div class="feature-item"><span class="check">✓</span> Order History</div>
+
+<div class="feature-item"><span class="check">✓</span> Wallet & Transactions</div>
+
+<div class="feature-item"><span class="check">✓</span> Live Activity Updates</div>
+
+<div class="feature-item"><span class="check">✓</span> Email Notifications</div>
+
+<div class="feature-item"><span class="check">✓</span> Password Recovery</div>
+
+<div class="feature-item"><span class="check">✓</span> Customer Support</div>
+
+<div class="feature-item"><span class="check">✓</span> Secure Account Access</div>
+
+<div class="feature-item"><span class="check">✓</span> Mobile Friendly</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section>
+
+<div class="container">
+
+<div class="cta-panel">
+
+<h2>Ready for a Smarter Digital Experience?</h2>
+
+<p>
+
+Create your account and get ready to use KS STORE VERIFY.
+
+</p>
+
+<a href="register.html" class="btn primary">Create Your Account →</a>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-content">
+
+<div>
+
+© <span id="year"></span> KS STORE VERIFY. All Rights Reserved.
+
+</div>
+
+<div class="footer-links">
+
+    <a href="login.html">Login</a>
+
+    <a href="register.html">Register</a>
+
+    <a href="#services">Services</a>
+
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+<script>
+
+const menuButton = document.getElementById("menuButton");
+
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", function() {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+
+    menuButton.setAttribute(
+
+        "aria-label",
+
+        isOpen ? "Close menu" : "Open menu"
+
+    );
+
+});
+
+navLinks.querySelectorAll("a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("open");
+
+        menuButton.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+document.getElementById("year").textContent =
+
+    new Date().getFullYear();
+
+</script>
+
+</body>
+
+</html>
