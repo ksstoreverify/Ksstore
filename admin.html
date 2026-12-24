@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081225">
+<title>KS STORE VERIFY | Owner Control Centre</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#081225;--panel:#101e35;--panel2:#142541;--line:#263956;--text:#eef5ff;--muted:#9aacc5;--blue:#438cff;--cyan:#39d5e8;--green:#36cf91;--red:#ff6b79;--amber:#ffc66d}
+*{box-sizing:border-box}body{-webkit-text-size-adjust:100%;text-size-adjust:100%;margin:0;background:radial-gradient(ellipse at 80% -10%,#173b69 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.top{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#09152aeF;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#061329;font-weight:950}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.topright{display:flex;align-items:center;gap:12px}.badge{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:30px;color:var(--muted)}.layout{display:grid;grid-template-columns:255px 1fr;min-height:calc(100vh - 68px)}aside{padding:20px 14px;border-right:1px solid var(--line);background:#0a172b}.navlabel{color:#7187a7;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:14px 12px 7px}.nav{width:100%;border:0;background:transparent;color:#afc0d8;text-align:left;padding:10px 12px;border-radius:10px;margin:2px 0;display:flex;gap:11px;align-items:center}.nav:hover,.nav.active{background:linear-gradient(90deg,#1b3b67,#142b4b);color:white}.nav .ico{width:20px;text-align:center;color:var(--cyan)}main{padding:28px;max-width:1500px;width:100%;margin:auto}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}h1{font-size:clamp(25px,4vw,34px);margin:5px 0 5px}h2{font-size:20px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 23px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#142641,#0e1c32);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 30px #0002}.metric{font-size:28px;font-weight:800;margin-top:6px}.muted{color:var(--muted)}.section{display:none}.section.active{display:block}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.btn{border:1px solid var(--line);background:#1b3150;color:var(--text);padding:10px 15px;border-radius:10px;font-weight:700}.btn.primary{border:0;background:linear-gradient(100deg,var(--blue),#3cbbeb);color:#06152b}.btn.ghost{background:transparent}.btn.danger{background:#482633;color:#ffdbe0}.btn:disabled{opacity:.5;cursor:not-allowed}.notice{padding:13px 15px;border-radius:12px;border:1px solid #31517a;background:#102746;color:#c9defa;margin:14px 0}.notice.warn{border-color:#72552b;background:#302719;color:#ffe0a6}.notice.good{border-color:#23654f;background:#102c27;color:#b9f5d9}.notice.bad{border-color:#743d4b;background:#321c28;color:#ffd2d9}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:12px;color:#b8c8dc;margin-bottom:6px;font-weight:700}.field input,.field select,.field textarea{font-size:16px;width:100%;border:1px solid #314665;background:#09172b;color:var(--text);border-radius:10px;padding:11px 12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #39d5e822}.field textarea{min-height:75px;resize:vertical}.full{grid-column:1/-1}.provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.provider-card{border:1px solid var(--line);border-radius:16px;background:#101f36;padding:18px}.provider-card h3{margin:0;font-size:17px}.provider-card p{color:var(--muted);font-size:13px;margin:5px 0 15px}.status{font-size:11px;border-radius:30px;padding:5px 9px;background:#26354a;color:#c1d0e2}.status.ok{background:#123d32;color:#8ef0c5}.status.off{background:#3b2c1d;color:#ffd18a}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:600px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}th{color:#9eb2ce;background:#0d1b30}td{color:#e1ebf8}.empty{padding:25px;text-align:center;color:var(--muted)}.loginwrap{max-width:440px;margin:8vh auto;padding:0 18px}.loginbox{background:#101f36;border:1px solid var(--line);border-radius:20px;padding:25px}.loginbox .field{margin:15px 0}.hidden{display:none!important}.foot{color:#7186a3;font-size:11px;margin-top:25px}.pill{display:inline-block;border:1px solid var(--line);padding:4px 8px;border-radius:20px;font-size:11px;color:#b9cbe3}.mobilemenu{display:none}.toast{position:fixed;right:20px;bottom:20px;max-width:360px;padding:13px 17px;border-radius:12px;background:#173d36;border:1px solid #2c8768;color:#d5ffed;z-index:20;box-shadow:0 10px 35px #0006}.toast.error{background:#44232d;border-color:#8c4557;color:#ffe0e5}
+@media(max-width:950px){.layout{grid-template-columns:1fr}aside{display:none;position:fixed;z-index:8;top:68px;bottom:0;width:270px;overflow:auto;box-shadow:15px 0 40px #0008}aside.open{display:block}.mobilemenu{display:inline-flex}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:22px 16px}.provider-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.top{padding:0 13px}.badge{display:none}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.grid{gap:9px}.card{padding:14px}.metric{font-size:23px}main{padding:19px 13px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="loginwrap">
+  <div class="brand" style="margin-bottom:22px"><div class="logo">KS</div><div>KS STORE VERIFY<small>OWNER CONTROL CENTRE</small></div></div>
+  <div class="loginbox">
+    <div class="eyebrow">Secure owner access</div><h1 style="font-size:27px">Welcome back</h1>
+    <p class="sub">Sign in with your KS STORE VERIFY owner account.</p>
+    <div id="loginMessage" class="notice hidden"></div>
+    <form id="loginForm">
+      <div class="field"><label>Email address</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn primary" style="width:100%;margin-top:8px" type="submit">Sign in securely</button>
+    </form>
+    <p class="foot">Access is restricted to accounts with the owner role. Staff access is not enabled in this first release.</p>
+  </div>
+</div>
+<div id="appView" class="shell hidden">
+<header class="top">
+ <div class="row"><button class="btn mobilemenu" id="menuBtn" aria-label="Open menu">☰</button><div class="brand"><div class="logo">KS</div><div>KS STORE VERIFY<small>OWNER CONTROL CENTRE</small></div></div></div>
+ <div class="topright"><span class="badge" id="ownerEmail"></span><button class="btn ghost" id="refreshBtn">Refresh</button><button class="btn" id="logoutBtn">Sign out</button></div>
+</header>
+<div class="layout">
+<aside id="sidebar">
+ <div class="navlabel">BUSINESS</div>
+ <button class="nav active" data-page="overview"><span class="ico">◈</span>Dashboard Overview</button>
+ <button class="nav" data-page="activity"><span class="ico">◉</span>Live Activities</button>
+ <button class="nav" data-page="followers"><span class="ico">♙</span>Followers</button>
+ <button class="nav" data-page="customers"><span class="ico">♧</span>Customers</button>
+ <button class="nav" data-page="growth"><span class="ico">↗</span>Growth & Referrals</button>
+ <button class="nav" data-page="orders"><span class="ico">▤</span>Orders</button>
+ <button class="nav" data-page="support"><span class="ico">✉</span>Customer Support</button>
+ <div class="navlabel">COMMERCE</div>
+ <button class="nav" data-page="catalogue"><span class="ico">▦</span>Product Catalogue</button>
+ <button class="nav" data-page="providers"><span class="ico">⌘</span>Providers & APIs</button>
+ <button class="nav" data-page="pricing"><span class="ico">＄</span>Pricing & Profit</button>
+ <button class="nav" data-page="stock"><span class="ico">▣</span>Servers & Stock</button>
+ <button class="nav" data-page="payments"><span class="ico">◫</span>Payments</button>
+ <button class="nav" data-page="refunds"><span class="ico">↶</span>Refunds</button>
+ <button class="nav" data-page="wallets"><span class="ico">▱</span>Wallet Management</button>
+ <button class="nav" data-page="notifications"><span class="ico">♢</span>Notifications</button>
+ <div class="navlabel">CONTROL & SETTINGS</div>
+ <button class="nav" data-page="reports"><span class="ico">▥</span>Reports & Analytics</button>
+ <button class="nav" data-page="health"><span class="ico">♡</span>System Health</button>
+ <button class="nav" data-page="audit"><span class="ico">☷</span>Audit Logs</button>
+ <button class="nav" data-page="branding"><span class="ico">✧</span>Branding & Appearance</button>
+ <button class="nav" data-page="community"><span class="ico">♧</span>Community</button>
+ <button class="nav" data-page="products"><span class="ico">＋</span>Owner Products</button>
+ <button class="nav" data-page="staff"><span class="ico">♜</span>Staff Management</button>
+ <button class="nav" data-page="security"><span class="ico">⬡</span>Security & Access</button>
+ <button class="nav" data-page="settings"><span class="ico">⚙</span>Website Settings</button>
+</aside>
+<main>
+<section id="page-overview" class="section active">
+ <div class="eyebrow">Business command centre</div><h1>Dashboard Overview</h1><p class="sub">A live-ready view of your KS STORE VERIFY operations.</p>
+ <div class="notice warn">Initial build: provider configuration is connected to Supabase. Other dashboard metrics will appear after their admin data connections are implemented and verified.</div>
+ <div class="grid">
+  <div class="card"><div class="muted">Service categories</div><div class="metric" id="metricCategories">—</div><span class="pill">Supabase data</span></div>
+  <div class="card"><div class="muted">Configured providers</div><div class="metric" id="metricProviders">—</div><span class="pill">Supabase data</span></div>
+  <div class="card"><div class="muted">Supplier products</div><div class="metric">Not loaded</div><span class="pill">Connection pending</span></div>
+  <div class="card"><div class="muted">Owner products</div><div class="metric">Not loaded</div><span class="pill">Connection pending</span></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Getting started</h2><p class="muted">Your service categories are already in Supabase. Configure providers first, then connect catalogue importing, orders, payments and fulfilment. No customer-facing service will be marked live until tested.</p><button class="btn primary" data-goto="providers">Open Provider Management</button></div>
+</section>
+<section id="page-providers" class="section">
+ <div class="eyebrow">Supplier connections</div><h1>Providers & API Management</h1><p class="sub">Configure provider endpoints and securely save credentials. Secret values are never loaded back into this page.</p>
+ <div class="notice">Provider assignments: AccessVTU — airtime, data, electricity and cable TV; The Owlet — social boosting; Bulk Epin — gift cards, gaming and Steam products, Telegram Stars and Premium; Telegram API — Blue Tick.</div>
+ <div id="providerMessage" class="notice hidden"></div>
+ <div class="provider-grid" id="providerCards"></div>
+ <div class="card" style="margin-top:18px"><div class="row between"><div><h2>Saved provider configurations</h2><p class="muted">Only non-secret configuration and credential names are displayed.</p></div><button class="btn" id="loadProvidersBtn">Reload providers</button></div><div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Provider</th><th>Category</th><th>Environment</th><th>Enabled</th><th>Credentials registered</th></tr></thead><tbody id="providerRows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div></div>
+</section>
+<div id="pendingPages"></div>
+</main>
+</div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(() => {
+"use strict";
+// Public browser configuration only. The publishable/anon key is safe to use in a browser
+// when Supabase Row Level Security and function authorization are correctly configured.
+// NEVER place a service-role key or provider API secret in this file.
+const SUPABASE_URL = "https://lspwkklyjgmgjtelbkdc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_K7Dwg_F33MesivVim_dQcw_k7fVeCOH";
+const FUNCTION_NAME = "provider-manager";
+const PROVIDERS = [
+ {key:"accessvtu",name:"AccessVTU",services:"Airtime · Mobile Data · Electricity · Cable TV",url:"https://accessvtu.com.ng/data"},
+ {key:"theowlet",name:"The Owlet",services:"Social Media Boosting",url:"https://theowlet.com/api/v2"},
+ {key:"bulkepin",name:"Bulk Epin",services:"Gift Cards · Gaming · Steam · Telegram Stars & Premium",url:"https://bulkepin.com/api/public/v1"},
+ {key:"telegram_api",name:"Telegram API",services:"Telegram Blue Tick Verification",url:""}
+];
+const PENDING = [
+ ["activity","Live Activities","Real-time customer, order, payment and provider events."],
+ ["followers","Followers","KS STORE VERIFY community followers and member list. Social network followers require their platform integrations."],
+ ["customers","Customer Management","Customer profiles, account status, wallet and order history."],
+ ["growth","Growth & Referrals","Referral links, affiliates, registrations and commissions."],
+ ["orders","Order Management","Order tracking, fulfilment status and manual review."],
+ ["support","Customer Support","Support tickets, replies and resolution history."],
+ ["catalogue","Product Catalogue","Supplier and owner products across all service categories."],
+ ["pricing","Pricing & Profit","Selling prices, markups, cost prices and profit previews."],
+ ["stock","Servers & Stock","Provider availability, product stock and restock monitoring."],
+ ["payments","Payment Management","Payment verification and gateway transaction monitoring."],
+ ["refunds","Refund Management","Refund requests, reviews and processing."],
+ ["wallets","Wallet Management","Customer wallet balances, adjustments and transaction history."],
+ ["notifications","Notifications","Customer notifications and announcements."],
+ ["reports","Reports & Analytics","Sales, revenue, profit, provider and customer reports."],
+ ["health","System Health","Database, Edge Function, provider and payment health."],
+ ["audit","Audit Logs","Administrative and security activity history."],
+ ["branding","Branding & Appearance","Logo, colours, banners and public website appearance."],
+ ["community","Community Management","Community announcements, posts and moderation."],
+ ["products","Owner Products","Products created and managed directly by the owner."],
+ ["staff","Staff Management","Staff accounts, roles and permissions."],
+ ["security","Security & Access","Owner access, sessions and suspicious activity monitoring."],
+ ["settings","Website Settings","Registration, email, maintenance and website settings."]
+];
+let supabase=null, currentUser=null, providerData=[], credentialData=[];
+const $=id=>document.getElementById(id);
+function toast(message,error=false){const el=$("toast");el.textContent=message;el.classList.toggle("error",error);el.classList.remove("hidden");setTimeout(()=>el.classList.add("hidden"),4500)}
+function message(id,text,type="notice"){const el=$(id);el.textContent=text;el.className="notice "+type;el.classList.remove("hidden")}
+function hideMessage(id){$(id).classList.add("hidden")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function readyConfig(){return !!window.supabase&&!!SUPABASE_ANON_KEY&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.startsWith("PASTE_YOUR_")}
+function showLogin(){ $("loginView").classList.remove("hidden");$("appView").classList.add("hidden")}
+function showApp(){ $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("ownerEmail").textContent=currentUser?.email||"Owner"}
+async function ownerCheck(user){
+ const {data,error}=await supabase.from("user_roles").select("role").eq("user_id",user.id).eq("role","owner").maybeSingle();
+ if(error||!data)throw new Error("This account does not have the owner role, or owner access could not be verified.");
+}
+async function invoke(action,payload={}){
+ const {data:{session}}=await supabase.auth.getSession();
+ if(!session?.access_token)throw new Error("Your session has expired. Please sign in again.");
+ const {data,error}=await supabase.functions.invoke(FUNCTION_NAME,{body:{action,...payload}});
+ if(error)throw new Error(error.message||"Provider service request failed.");
+ if(data?.success===false)throw new Error(data.message||"The provider service rejected the request.");
+ return data;
+}
+function renderProviderCards(){
+ $("providerCards").innerHTML=PROVIDERS.map(p=>`
+ <div class="provider-card">
+  <div class="row between"><h3>${esc(p.name)}</h3><span class="status off" id="status-${p.key}">Not configured</span></div>
+  <p>${esc(p.services)}</p>
+  <div class="formgrid">
+   <div class="field full"><label>API base URL</label><input id="url-${p.key}" type="url" placeholder="https://provider.example/api" value="${esc(p.url)}" autocomplete="url"></div>
+   <div class="field"><label>Environment</label><select id="env-${p.key}"><option value="test">Test / Sandbox</option><option value="live">Live / Production</option></select></div>
+   <div class="field"><label>Provider category</label><select id="cat-${p.key}"><option value="other">Other</option><option value="payments">Payments</option><option value="virtual_numbers">Virtual Numbers</option><option value="sms">SMS</option><option value="email">Email</option></select></div>
+   <div class="field full"><label>API key / token (enter only when ready)</label><input id="secret-${p.key}" type="password" placeholder="Credential is write-only" autocomplete="new-password"></div>
+   <div class="field"><label>Credential name</label><input id="cred-${p.key}" value="api_key" placeholder="api_key"></div>
+   <div class="field"><label>Optional API secret</label><input id="secret2-${p.key}" type="password" placeholder="Optional; saved separately" autocomplete="new-password"></div>
+   <div class="field full"><label>Optional secret credential name</label><input id="cred2-${p.key}" value="api_secret"></div>
+   <div class="field"><label>Display name</label><input id="name-${p.key}" value="${esc(p.name)}"></div>
+   <div class="field"><label>Priority</label><input id="priority-${p.key}" type="number" min="0" value="${PROVIDERS.indexOf(p)+1}"></div>
+   <div class="field full"><label><input id="enabled-${p.key}" type="checkbox" style="width:auto;margin-right:7px"> Enable provider after its integration is tested</label></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="btn primary" data-save="${p.key}">Save configuration</button><button class="btn" data-test="${p.key}">Test connection</button></div>
+  <p class="foot">The connection-test endpoint is not implemented yet. The button will report that honestly; it will not simulate a successful connection.</p>
+ </div>`).join("");
+ $("providerCards").querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",()=>saveProvider(b.dataset.save,b)));
+ $("providerCards").querySelectorAll("[data-test]").forEach(b=>b.addEventListener("click",()=>testProvider(b.dataset.test)));
+}
+async function saveProvider(key,button){
+ const p=PROVIDERS.find(x=>x.key===key);button.disabled=true;
+ try{
+  const baseUrl=$("url-"+key).value.trim()||null;
+  const config=await invoke("save_config",{
+   provider_key:key,display_name:$("name-"+key).value.trim(),category:$("cat-"+key).value,
+   base_url:baseUrl,environment:$("env-"+key).value,is_enabled:$("enabled-"+key).checked,
+   priority:Math.max(0,Number.parseInt($("priority-"+key).value||"100",10)),public_config:{}
+  });
+  if(config?.success===false)throw new Error(config.message||"Configuration was not saved.");
+  const secret=$("secret-"+key).value;
+  const secret2=$("secret2-"+key).value;
+  if(secret){
+   await invoke("save_credential",{provider_key:key,credential_key:$("cred-"+key).value.trim()||"api_key",secret,description:p.name+" API credential"});
+   $("secret-"+key).value="";
+  }
+  if(secret2){
+   await invoke("save_credential",{provider_key:key,credential_key:$("cred2-"+key).value.trim()||"api_secret",secret:secret2,description:p.name+" API secret"});
+   $("secret2-"+key).value="";
+  }
+  message("providerMessage",secret||secret2?"Configuration saved and submitted credentials to Supabase Vault.":"Provider configuration saved. No new secret was submitted.","good");
+  await loadProviders();toast("Provider configuration saved.");
+ }catch(e){message("providerMessage",e.message||"Unable to save provider configuration.","bad")}
+ finally{button.disabled=false}
+}
+async function testProvider(key){
+ try{
+  const result=await invoke("test_connection",{provider_key:key});
+  message("providerMessage",result.message||"Provider connection test response received.","warn");
+ }catch(e){
+  const msg=e.message||"Connection test is not available.";
+  message("providerMessage",msg.includes("501")||msg.toLowerCase().includes("not yet")?"Connection testing is not implemented yet. No connection has been verified.":"Connection test could not be completed: "+msg,"warn");
+ }
+}
+async function loadProviders(){
+ $("providerRows").innerHTML='<tr><td colspan="5" class="empty">Loading provider information…</td></tr>';
+ try{
+  const data=await invoke("list");
+  providerData=data.providers||[];credentialData=data.credentials||[];
+  $("metricProviders").textContent=providerData.length;
+  $("providerRows").innerHTML=providerData.length?providerData.map(p=>{
+   const count=credentialData.filter(c=>c.provider_key===p.provider_key).length;
+   const status=p.is_enabled?"Enabled":"Disabled";
+   const known=PROVIDERS.find(x=>x.key===p.provider_key);
+   const statusEl=known?$("status-"+known.key):null;
+   if(statusEl){statusEl.textContent="Configured";statusEl.className="status ok"}
+   return `<tr><td>${esc(p.display_name||p.provider_key)}</td><td>${esc(p.category)}</td><td>${esc(p.environment)}</td><td>${status}</td><td>${count}</td></tr>`;
+  }).join(""):'<tr><td colspan="5" class="empty">No providers have been configured yet.</td></tr>';
+  if(!providerData.length)PROVIDERS.forEach(p=>{$("status-"+p.key).textContent="Not configured";$("status-"+p.key).className="status off"});
+  providerData.forEach(p=>{
+   const k=PROVIDERS.find(x=>x.key===p.provider_key)?.key;if(!k)return;
+   $("name-"+k).value=p.display_name||PROVIDERS.find(x=>x.key===k).name;
+   $("url-"+k).value=p.base_url||"";
+   $("env-"+k).value=p.environment||"test";
+   $("cat-"+k).value=p.category||"other";
+   $("enabled-"+k).checked=!!p.is_enabled;
+   $("priority-"+k).value=p.priority??100;
+  });
+ }catch(e){
+  $("providerRows").innerHTML=`<tr><td colspan="5" class="empty">${esc(e.message)}</td></tr>`;
+  message("providerMessage","Could not load provider data: "+e.message,"bad");
+ }
+}
+function renderPending(){
+ $("pendingPages").innerHTML=PENDING.map(([id,title,desc])=>`
+ <section id="page-${id}" class="section"><div class="eyebrow">Owner workspace</div><h1>${esc(title)}</h1><p class="sub">${esc(desc)}</p>
+ <div class="notice warn">This section is included in the new Admin Panel structure, but its live data/actions are not connected yet. We will connect it to the existing Supabase tables and verified RPCs in the next implementation stages.</div>
+ <div class="card"><h2>Implementation status</h2><p class="muted">Not yet connected. No sample records are being presented as real business data.</p><span class="pill">Backend integration pending</span></div></section>`).join("");
+}
+function navigate(page){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ const target=$("page-"+page);if(target)target.classList.add("active");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
+ $("sidebar").classList.remove("open");
+ if(page==="providers")loadProviders();
+}
+document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>navigate(n.dataset.page)));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(b)navigate(b.dataset.goto)});
+$("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+$("refreshBtn").addEventListener("click",()=>{loadProviders();loadCategories();toast("Data refresh requested.")});
+$("loadProvidersBtn").addEventListener("click",loadProviders);
+async function loadCategories(){
+ try{const {count,error}=await supabase.from("service_categories").select("*",{count:"exact",head:true});if(error)throw error;$("metricCategories").textContent=count??"—"}catch{$("metricCategories").textContent="Unavailable"}
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=e.submitter;btn.disabled=true;hideMessage("loginMessage");
+ try{
+  if(!readyConfig())throw new Error("The Supabase public key has not been added to this file yet. Set SUPABASE_ANON_KEY before signing in.");
+  const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error)throw error;
+  currentUser=data.user;await ownerCheck(currentUser);showApp();await loadCategories();await loadProviders();
+ }catch(err){await supabase?.auth.signOut();message("loginMessage",err.message||"Sign-in failed.","bad")}
+ finally{btn.disabled=false}
+});
+$("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();currentUser=null;showLogin()});
+async function start(){
+ renderProviderCards();renderPending();
+ if(!window.supabase){message("loginMessage","Supabase client could not load. Check your internet connection.","bad");return}
+ supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ if(!readyConfig())return;
+ const {data:{session}}=await supabase.auth.getSession();
+ if(session?.user){try{currentUser=session.user;await ownerCheck(currentUser);showApp();await loadCategories();await loadProviders()}catch(e){await supabase.auth.signOut();message("loginMessage",e.message,"bad")}}
+}
+start();
+})();
+</script>
+</body>
+</html>
