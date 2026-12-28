@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071326">
+<title>KS STORE VERIFY — Owner Console</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#071326;--panel:#0d1d35;--panel2:#102541;--line:#1c3859;--text:#eaf4ff;--muted:#91a9c4;--blue:#258cff;--cyan:#38d6e8;--green:#2ed39a;--amber:#ffc15b;--red:#ff6c7e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;max-width:100%;overflow-x:hidden}body{margin:0;max-width:100%;overflow-x:hidden;background:radial-gradient(ellipse at 15% 0%,#102d50 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overscroll-behavior-y:contain}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{max-width:1450px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900;color:#041326}.brand h1{font-size:17px;margin:0}.brand small{color:var(--muted)}.btn{border:1px solid var(--line);background:#132a47;color:var(--text);border-radius:10px;padding:10px 14px}.btn.primary{background:linear-gradient(100deg,#1677ed,#10a9cf);border:0}.btn:disabled{opacity:.45;cursor:not-allowed}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}.sidebar,.card,.loginbox{background:linear-gradient(160deg,rgba(16,37,65,.96),rgba(9,25,45,.96));border:1px solid var(--line);border-radius:16px}.sidebar{padding:12px;height:max-content;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;min-width:0;max-width:100%}.navgroup{margin:8px 0 14px}.navlabel{color:#6f8eaf;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;padding:8px 10px}.navbtn{display:block;width:100%;text-align:left;border:0;background:transparent;color:#b9cce0;padding:10px;border-radius:9px;margin:2px 0}.navbtn.active,.navbtn:hover{background:#17395f;color:white}.main{min-width:0;width:100%;max-width:100%}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:4px 0 18px;min-width:0}.heading>div{min-width:0}.heading .btn{flex:0 0 auto}.heading h2{margin:0 0 4px;font-size:24px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{padding:16px;min-width:0}.metric{font-size:25px;font-weight:750;margin-top:7px}.status{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:99px;background:#352d1b;color:var(--amber);font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}.sectiongrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sectioncard h3{margin:0 0 5px;font-size:16px}.sectioncard p{color:var(--muted);margin:0 0 12px;font-size:13px}.notice{border:1px solid #6a5128;background:#302817;color:#ffdda0;padding:13px 15px;border-radius:12px;margin:14px 0}.good{border-color:#1e6a55;background:#102d2a;color:#a5f3d5}.field{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#07182c;color:white;margin:7px 0 13px;outline:none}.field:focus{border-color:var(--cyan)}label{font-size:13px;color:#b7cbe0}.loginbox{max-width:430px;margin:8vh auto;padding:24px}.loginbox h2{margin-top:0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px}th{color:#8eabc9;font-weight:600}.empty{padding:28px;text-align:center;color:var(--muted)}.provider{display:flex;justify-content:space-between;gap:12px;align-items:center}.provider strong{display:block}.provider small{color:var(--muted)}.foot{color:#718ba7;font-size:12px;margin:20px 0}.mobilebar{display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.sidebar{position:static;width:100%;max-width:100%;max-height:none;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:5px;overscroll-behavior-x:contain}.navgroup{display:contents}.navlabel{display:none}.navbtn{white-space:nowrap;width:auto;flex:0 0 auto}.sectiongrid{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:12px;width:100%;max-width:100%;overflow-x:hidden}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px;min-width:0}.heading h2{font-size:20px}.brand small{font-size:11px}.top{align-items:flex-start;flex-wrap:wrap}.top .btn{padding:8px}.metric{font-size:21px}.heading{align-items:center}.heading .btn{padding:8px 10px}.tablewrap{max-width:100%}}
+</style>
+</head>
+<body>
+<div id="login" class="wrap">
+  <div class="loginbox">
+    <div class="brand"><div class="logo">KS</div><div><h1>KS STORE VERIFY</h1><small>Secure Owner Console</small></div></div>
+    <h2 style="margin-top:24px">Owner sign in</h2>
+    <p class="muted">Sign in with your existing Supabase owner account. This page does not create or promote owner accounts.</p>
+    <label for="email">Email address</label><input id="email" class="field" type="email" autocomplete="username" placeholder="Owner email">
+    <label for="password">Password</label><input id="password" class="field" type="password" autocomplete="current-password" placeholder="Password">
+    <button id="loginBtn" class="btn primary" style="width:100%">Sign in securely</button>
+    <p id="loginMsg" class="muted" role="status"></p>
+    <div class="notice">Supabase configuration is filled in for your existing project. Sign in with your existing owner account. Never place a service-role key in this file.</div>
+  </div>
+</div>
+<div id="app" class="wrap hidden">
+  <header class="top">
+    <div class="brand"><div class="logo">KS</div><div><h1>KS STORE VERIFY</h1><small>Owner Control Centre</small></div></div>
+    <div class="row"><span id="ownerBadge" class="status"><i class="dot"></i> Owner verified</span><button class="btn" id="logoutBtn">Sign out</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="nav">
+      <div class="navgroup"><div class="navlabel">Main</div>
+        <button class="navbtn active" data-page="overview">◈ Overview</button>
+        <button class="navbtn" data-page="customers">♙ Customers</button>
+        <button class="navbtn" data-page="orders">▤ Orders</button>
+        <button class="navbtn" data-page="support">✉ Support Inbox</button>
+        <button class="navbtn" data-page="catalogue">▦ Catalogue</button>
+        <button class="navbtn" data-page="activities">◉ Live Activities</button>
+      </div>
+      <div class="navgroup"><div class="navlabel">Commerce & providers</div>
+        <button class="navbtn" data-page="providers">⌘ Providers & APIs</button>
+        <button class="navbtn" data-page="api">⚙ API Management</button>
+        <button class="navbtn" data-page="pricing">₦ Supplier Pricing & Profit</button>
+        <button class="navbtn" data-page="servers">▣ Server Name Manager</button>
+        <button class="navbtn" data-page="payments">▤ Payment Settings</button>
+        <button class="navbtn" data-page="wallets">◉ Wallet Management</button>
+        <button class="navbtn" data-page="refunds">↩ Refund Centre</button>
+      </div>
+      <div class="navgroup"><div class="navlabel">Operations</div>
+        <button class="navbtn" data-page="notifications">♧ Notifications</button>
+        <button class="navbtn" data-page="reports">▥ Reports & Analytics</button>
+        <button class="navbtn" data-page="health">♥ Maintenance & Health</button>
+        <button class="navbtn" data-page="audit">≡ Audit History</button>
+        <button class="navbtn" data-page="branding">✧ Branding Editor</button>
+        <button class="navbtn" data-page="community">☏ Support & Community</button>
+        <button class="navbtn" data-page="products">◇ My Products</button>
+        <button class="navbtn" data-page="settings">⚑ Website Settings</button>
+        <button class="navbtn" data-page="restore">⟲ Restore & Recovery</button>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="heading"><div><h2 id="pageTitle">Overview</h2><div id="pageSub" class="muted">Live data will appear only when the matching backend integration is verified.</div></div><button class="btn" id="refreshBtn">↻ Refresh</button></div>
+      <div id="content"></div>
+      <div class="foot">KS STORE VERIFY • Existing Supabase project • Owner-only interface • Owner-only console · Provider API keys are write-only and stored server-side · No service-role key in browser.</div>
+    </main>
+  </div>
+</div>
+<script>
+/* CONFIGURATION — replace only these two values with the existing project's URL and publishable/anon key.
+   Never paste a service_role key into browser code. */
+const SUPABASE_URL = "https://lspwkklyjgmgjtelbkdc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_K7Dwg_F33MesivVim_dQcw_k7fVeCOH";
+let sb = null, currentPage = "overview", ownerVerified = false, overviewData = null, overviewLoading = false, overviewError = "";
+let customerData=null, customerLoading=false, customerError="", customerOffset=0, customerSearch="", customerActivity=null, customerActionBusy=false;
+let auditData=null, auditLoading=false, auditError="", auditOffset=0;
+let providerData=null, providerLoading=false, providerError="";
+let walletCurrencyData=null, walletCurrencyLoading=false, walletCurrencyError="";
+const genericOffsets={};
+const PAGED_OWNER_SECTIONS=new Set(["orders","support","payments","wallets","notifications"]);
+const OWNER_PAGE_SIZE=50;
+
+const pages = {
+ overview:["Overview","Owner dashboard and verified business metrics."],
+ customers:["Customers","Customer accounts and account controls."],
+ orders:["Orders","Order status, payment status and fulfilment."],
+ support:["Support Inbox","Customer support tickets and replies."],
+ catalogue:["Catalogue","Customer-facing product and service catalogue."],
+ activities:["Live Activities","Recent real backend events only."],
+ providers:["Providers & APIs","Provider responsibilities and integration readiness. Configuration and connection status must be verified server-side."],
+ api:["API Management Centre","Credential status, connection tests and API diagnostics."],
+ pricing:["Supplier Pricing & Profit Manager","Cost, selling price and profit controls."],
+ servers:["Server Name Manager","Public display names for Buy Logs suppliers."],
+ payments:["Payments","Payment records and verified payment handling."],
+ wallets:["Wallet Management","Wallet balances and audited owner adjustments."],
+ refunds:["Refund Centre","Owner-reviewed refunds and eligible OTP non-delivery refunds."],
+ notifications:["Notifications","Customer and system notifications."],
+ reports:["Reports & Analytics","Reports based on real database records."],
+ health:["Maintenance & Website Health","Read-only health and maintenance checks first."],
+ audit:["Audit History","Owner actions and system audit records."],
+ branding:["Branding Editor","Website branding and appearance settings."],
+ community:["Support & Community Settings","Support channels and community settings."],
+ products:["My Products / Owner Product Store","Owner-created products and catalogue controls."],
+ settings:["Website Settings","Existing website configuration."],
+ restore:["Restore & Recovery","Protected recovery workflow with preview and approval."]
+};
+const providers = [
+ {name:"Enumo",key:"enumo",aliases:["enumo"],services:"Virtual Numbers + Temporary Email",baseUrl:"",category:"other"},
+ {name:"Epikstore",key:"epikstore",aliases:["epikstore"],services:"Virtual Numbers",baseUrl:"",category:"virtual_numbers"},
+ {name:"ACCCX",key:"acccx",aliases:["acccx"],services:"Virtual Numbers",baseUrl:"",category:"virtual_numbers"},
+ {name:"Otpee",key:"otpee",aliases:["otpee"],services:"Virtual Numbers · Developer API v1",baseUrl:"https://developer.otpee.online/api/v1",category:"virtual_numbers"},
+ {name:"Telegram",key:"telegram",aliases:["telegram","telegram_api"],services:"Telegram Stars + Premium + Blue Tick",baseUrl:"",category:"other"},
+ {name:"AccessVTU",key:"accessvtu",aliases:["accessvtu"],services:"Airtime + Cable TV",baseUrl:"https://accessvtu.com.ng/data",category:"other"},
+ {name:"BulkEPin",key:"bulkepin",aliases:["bulkepin"],services:"Digital products",baseUrl:"https://bulkepin.com/api/public/v1",category:"other"},
+ {name:"Owlet",key:"theowlet",aliases:["theowlet","owlet"],services:"Boosting services · API v2",baseUrl:"https://theowlet.com/api/v2",category:"other"},
+ {name:"Exo Booster",key:"exo-booster",aliases:["exo-booster"],services:"Social-media boosting",baseUrl:"",category:"other"},
+ {name:"PayMonetra",key:"paymonetra",aliases:["paymonetra"],services:"Payment processing",baseUrl:"",category:"payments"}
+];
+const dataPages={
+ orders:{rpc:'get_owner_orders',args:{p_limit:50,p_offset:0},desc:'Orders from the existing owner orders RPC. Fulfilment actions are withheld until provider dispatch and reconciliation are implemented.'},
+ support:{rpc:'get_owner_support_overview',args:{p_limit:50,p_offset:0},desc:'Support tickets and queue counts from Supabase.'},
+ catalogue:{rpc:'get_owner_product_overview',args:{},desc:'Owner products, supplier products and service categories.'},
+ activities:{rpc:'get_owner_automation_overview',args:{},desc:'Automation status from the existing backend.'},
+ api:{rpc:'get_provider_management_overview',args:{},desc:'Provider configuration metadata and credential names only. Secret values are never returned.'},
+ pricing:{rpc:'get_supplier_management_overview',args:{},desc:'Supplier and supplier-product pricing overview.'},
+ servers:{rpc:'get_owner_product_overview',args:{},desc:'Catalogue records used to review supplier/product display names. Dedicated server-name schema is not yet confirmed.'},
+ payments:{rpc:'get_owner_payment_overview',args:{p_limit:50,p_offset:0},desc:'Payment records and verified-payment summary. Browser redirects are not treated as payment proof.'},
+ wallets:{rpc:'get_owner_wallet_overview',args:{p_limit:50,p_offset:0},desc:'Wallet balances and ledger overview. No direct browser balance writes are allowed.'},
+ notifications:{rpc:'get_owner_notification_overview',args:{p_limit:50,p_offset:0},desc:'Notification records and delivery overview.'},
+ reports:{rpc:'get_owner_dashboard_overview',args:{},desc:'Report snapshot based on existing business overview.'},
+ health:{rpc:'get_owner_automation_overview',args:{},desc:'Automation and backend status. Provider health requires live server-side checks.'},
+ branding:{rpc:'get_owner_site_settings',args:{},desc:'Existing site settings.'},
+ community:{rpc:'get_owner_site_settings',args:{},desc:'Support/community settings stored in existing site settings.'},
+ products:{rpc:'get_owner_product_overview',args:{},desc:'Owner-created products and catalogue data.'},
+ settings:{rpc:'get_owner_site_settings',args:{},desc:'Website settings from Supabase.'},
+ restore:{rpc:'get_owner_audit_logs',args:{p_limit:50,p_offset:0},desc:'Recovery evidence only. Restore/overwrite actions are intentionally unavailable without a tested backup and rollback workflow.'},
+ refunds:{rpc:'get_owner_refund_overview',args:{p_limit:50,p_offset:0},desc:'Refund records. Approval and processing call owner-guarded functions that recheck provider non-delivery evidence.'}
+};
+const genericState={};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function setMsg(id,msg){const e=document.getElementById(id);if(e)e.textContent=msg;}
+function render(){
+ const [title,sub]=pages[currentPage];document.getElementById("pageTitle").textContent=title;document.getElementById("pageSub").textContent=sub;
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===currentPage));
+ const c=document.getElementById("content");
+ if(currentPage==="overview"){
+ const d=overviewData||{};
+ const n=(v)=>Number(v??0).toLocaleString("en-NG");
+ const money=(v)=>"₦"+Number(v??0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
+ const activity=Array.isArray(d.recent_activity)?d.recent_activity:[];
+ c.innerHTML=`${overviewLoading?'<div class="notice">Loading live business data from Supabase…</div>':''}${overviewError?`<div class="notice">Live data could not be loaded: ${esc(overviewError)}</div>`:''}
+ ${overviewData?`<div class="notice good">Live Overview data loaded from get_owner_dashboard_overview(). Generated: ${esc(d.generated_at||'Not supplied')}</div>`:'<div class="notice">The Overview is connecting to the existing owner dashboard function. No records will be changed.</div>'}
+ <div class="grid">
+ ${[["Total customers",n(d.total_customers)],["Total orders",n(d.total_orders)],["Pending orders",n(d.pending_orders)],["Total payments",n(d.total_payments)],["Verified payments",n(d.verified_payments)],["Verified payment value",money(d.verified_payment_value)],["Total wallet balance",money(d.total_wallet_balance)],["Total suppliers",n(d.total_suppliers)],["Active suppliers",n(d.active_suppliers)],["Support tickets",n(d.total_support_tickets)],["Owner products",n(d.total_owner_products)],["Supplier products",n(d.total_supplier_products)],["Enabled service categories",n(d.enabled_service_categories)]].map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="metric">${overviewData?x[1]:'—'}</div><small class="muted">${overviewData?'Live database result':'Awaiting data'}</small></div>`).join('')}
+ </div>
+ <div class="card" style="margin-top:13px"><h3>Recent audit activity</h3><div class="tablewrap">${overviewData&&activity.length?`<table><thead><tr><th>Time</th><th>Action</th><th>Target</th><th>Actor</th></tr></thead><tbody>${activity.map(a=>`<tr><td>${esc(a.created_at||'')}</td><td>${esc(a.action||'')}</td><td>${esc((a.target_type||'')+(a.target_id?' · '+a.target_id:''))}</td><td>${esc(a.actor_id||'')}</td></tr>`).join('')}</tbody></table>`:overviewData?'<div class="empty">No recent audit activity was returned.</div>':'<div class="empty">Activity will appear after the dashboard data loads.</div>'}</div></div>
+ <div class="foot">Read-only dashboard query. No customer, wallet, order, payment, provider or audit records are modified.</div>`;
+ if(!overviewData&&!overviewLoading&&!overviewError) loadOverview();
+ } else if(currentPage==="customers"){
+ const rows=customerData?.customers||[];
+ const total=Number(customerData?.total_customers||0);
+ c.innerHTML=`<div class="grid" style="margin-bottom:13px"><div class="card"><div class="muted">All customers</div><div class="metric">${total.toLocaleString()}</div></div><div class="card"><div class="muted">Active accounts</div><div class="metric">${Number(customerData?.active_customers||0).toLocaleString()}</div></div><div class="card"><div class="muted">Suspended accounts</div><div class="metric">${Number(customerData?.suspended_customers||0).toLocaleString()}</div></div></div>
+ <div class="card"><h3>Customer directory</h3><p class="muted">Read customer records from Supabase. Search requires at least two characters.</p><form id="customerSearchForm" class="row"><input id="customerSearchInput" class="field" style="flex:1;min-width:180px;margin:0" value="${esc(customerSearch)}" placeholder="Search email, name, phone or customer ID"><button class="btn primary" type="submit">Search</button><button class="btn" id="clearCustomerSearch" type="button">Clear</button></form>
+ ${customerLoading?'<div class="notice">Loading customer records…</div>':''}${customerError?`<div class="notice">${esc(customerError)}</div>`:''}
+ <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Customer</th><th>Phone</th><th>Status</th><th>Wallet</th><th>Orders</th><th>Joined</th><th>Actions</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td><strong>${esc(r.full_name||'Unnamed')}</strong><br><small>${esc(r.email||'')}</small><br><small>${esc(r.id||'')}</small></td><td>${esc(r.phone||'—')}</td><td>${esc(r.account_status||'unknown')}</td><td>₦${Number(r.wallet_balance||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${Number(r.total_orders||0)}</td><td>${esc(r.created_at||'')}</td><td><div class="row"><button class="btn" data-customer-activity="${esc(r.id)}">Activity</button>${(r.account_status==='suspended'?' <button class="btn" data-customer-status="active" data-customer-id="'+esc(r.id)+'">Reactivate</button>':' <button class="btn" data-customer-status="suspended" data-customer-id="'+esc(r.id)+'">Suspend</button>')}</div></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No customer records to display.</td></tr>'}</tbody></table></div>
+ ${!customerSearch?`<div class="row" style="justify-content:space-between;margin-top:12px"><span class="muted">Showing ${rows.length?customerOffset+1:0}–${customerOffset+rows.length} of ${total}</span><div class="row"><button class="btn" id="customerPrev" ${customerOffset<=0?'disabled':''}>Previous</button><button class="btn" id="customerNext" ${customerOffset+rows.length>=total?'disabled':''}>Next</button></div></div>`:''}</div>
+ ${customerActivity?`<div class="card" style="margin-top:13px"><div class="row" style="justify-content:space-between"><h3>Customer activity</h3><button class="btn" id="closeCustomerActivity">Close</button></div><div class="muted">Customer ID: ${esc(customerActivity.customer_id||'')}</div>${['orders','wallet_transactions','payments'].map(k=>`<h4>${k.replace('_',' ')}</h4><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#b9cce0">${esc(JSON.stringify(customerActivity[k]||[],null,2))}</pre>`).join('')}</div>`:''}
+ <div class="foot">Customer listing, search and activity are read-only. Account status changes require owner confirmation and are recorded in audit_logs. Owner accounts cannot be suspended through this control.</div>`;
+ document.getElementById('customerSearchForm')?.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('customerSearchInput').value.trim();if(v.length<2){customerError='Enter at least 2 search characters.';render();return;}customerSearch=v;loadCustomerSearch();});
+ document.getElementById('clearCustomerSearch')?.addEventListener('click',()=>{customerSearch='';customerOffset=0;customerError='';loadCustomers();});
+ document.getElementById('customerPrev')?.addEventListener('click',()=>{customerOffset=Math.max(0,customerOffset-50);loadCustomers();});
+ document.getElementById('customerNext')?.addEventListener('click',()=>{customerOffset+=50;loadCustomers();});
+ document.getElementById('closeCustomerActivity')?.addEventListener('click',()=>{customerActivity=null;render();});
+ c.querySelectorAll('[data-customer-activity]').forEach(b=>b.addEventListener('click',()=>loadCustomerActivity(b.dataset.customerActivity)));
+ c.querySelectorAll('[data-customer-status]').forEach(b=>b.addEventListener('click',()=>updateCustomerStatus(b.dataset.customerId,b.dataset.customerStatus)));
+ if(!customerData&&!customerLoading&&!customerError)loadCustomers();
+ } else if(currentPage==="audit"){
+ const logs=Array.isArray(auditData?.logs)?auditData.logs:[];
+ const total=Number(auditData?.total_logs||0);
+ c.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Audit History</h3><p class="muted" style="margin:4px 0 0">Owner and system actions recorded in the existing audit_logs table.</p></div><button class="btn primary" id="auditRefreshBtn" ${auditLoading?'disabled':''}>↻ Refresh logs</button></div>
+ ${auditLoading?'<div class="notice">Loading audit records from Supabase…</div>':''}
+ ${auditError?`<div class="notice">Audit History could not be loaded: ${esc(auditError)}</div>`:''}
+ ${auditData?`<div class="notice good">Loaded ${logs.length} records. Total audit records: ${total}.</div>`:''}
+ <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Date / Time</th><th>Action</th><th>Target type</th><th>Target ID</th><th>Owner / Actor ID</th><th>Details</th></tr></thead><tbody>${logs.length?logs.map(a=>`<tr><td>${esc(a.created_at||'—')}</td><td><strong>${esc(a.action||'—')}</strong></td><td>${esc(a.target_type||'—')}</td><td style="overflow-wrap:anywhere">${esc(a.target_id||'—')}</td><td style="overflow-wrap:anywhere">${esc(a.actor_id||'—')}</td><td style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(typeof a.details==='string'?a.details:JSON.stringify(a.details??{},null,2))}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">'+(auditData?'No audit records were returned.':'Audit records have not been loaded yet.')+'</td></tr>'}</tbody></table></div>
+ <div class="row" style="justify-content:space-between;margin-top:12px"><span class="muted">Showing ${logs.length?auditOffset+1:0}–${auditOffset+logs.length} of ${total}</span><div class="row"><button class="btn" id="auditPrev" ${auditOffset<=0||auditLoading?'disabled':''}>Previous</button><button class="btn" id="auditNext" ${auditOffset+logs.length>=total||auditLoading?'disabled':''}>Next</button></div></div>
+ </div><div class="foot">Read-only audit viewer. It does not create, edit or delete audit records.</div>`;
+ document.getElementById('auditRefreshBtn')?.addEventListener('click',()=>{auditOffset=0;loadAuditLogs()});
+ document.getElementById('auditPrev')?.addEventListener('click',()=>{auditOffset=Math.max(0,auditOffset-50);loadAuditLogs()});
+ document.getElementById('auditNext')?.addEventListener('click',()=>{auditOffset+=50;loadAuditLogs()});
+ if(!auditData&&!auditLoading&&!auditError)loadAuditLogs();
+ } else if(currentPage==="providers" || currentPage==="api"){
+ c.innerHTML=renderProviderManager();
+ c.querySelectorAll('[data-provider-save]').forEach(b=>b.addEventListener('click',()=>saveProviderConfig(b.dataset.providerSave,b)));
+ c.querySelectorAll('[data-provider-test]').forEach(b=>b.addEventListener('click',()=>testProviderConnection(b.dataset.providerTest,b)));
+ document.getElementById('providerRefreshLogs')?.addEventListener('click',async()=>{await loadProviderManager();await loadProviderOverview();});
+ if(!providerManagerData&&!providerManagerLoading&&!providerManagerError)loadProviderManager();
+ if(!providerData&&!providerLoading&&!providerError)loadProviderOverview();
+ } else if(currentPage==="wallets"){
+ const st=genericState.wallets||{};
+ c.innerHTML=`<div class="notice">Wallet overview and currency totals are read-only in this stage. Credits and debits remain disabled until the adjustment RPC, audit trail, customer validation and idempotency safeguards have all been verified end-to-end.</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><div><h3>Wallet balances by currency</h3><p class="muted">Uses the dedicated get_owner_wallet_balances_by_currency() function to avoid combining different currencies into one total.</p></div><button class="btn primary" id="walletCurrencyRefresh" ${walletCurrencyLoading?'disabled':''}>↻ Refresh currency totals</button></div>
+ ${walletCurrencyLoading?'<div class="notice">Loading currency balances…</div>':''}${walletCurrencyError?`<div class="notice">Currency totals could not be loaded: ${esc(walletCurrencyError)}</div>`:''}
+ ${walletCurrencyData!==null?renderDataExplorer(walletCurrencyData):'<div class="empty">Currency totals have not been loaded yet.</div>'}</div>
+ <div class="card" style="margin-top:13px"><div class="row" style="justify-content:space-between"><div><h3>Wallet ledger and customer balances</h3><p class="muted">Existing owner wallet overview. Sensitive-looking fields are redacted.</p></div><button class="btn" id="walletLedgerRefresh" ${st.loading?'disabled':''}>↻ Refresh wallet records</button></div>
+ ${st.loading?'<div class="notice">Loading wallet records…</div>':''}${st.error?`<div class="notice">Wallet records could not be loaded: ${esc(st.error)}</div>`:''}${st.data!==undefined?renderDataExplorer(st.data):'<div class="empty">Wallet records have not been loaded yet.</div>'}</div>
+ <div class="notice">No balance was changed. The new duplicate-protected adjustment function is not exposed in this interface until its execution privileges, active-customer validation and audit logging are confirmed. Do not use manual table edits to adjust customer balances.</div>`;
+ document.getElementById('walletCurrencyRefresh')?.addEventListener('click',loadWalletCurrencyBalances);
+ document.getElementById('walletLedgerRefresh')?.addEventListener('click',()=>loadGeneric('wallets',dataPages.wallets.rpc,dataPages.wallets.args));
+ if(walletCurrencyData===null&&!walletCurrencyLoading&&!walletCurrencyError)loadWalletCurrencyBalances();
+ if(st.data===undefined&&!st.loading&&!st.error)loadGeneric('wallets',dataPages.wallets.rpc,dataPages.wallets.args);
+ } else if(currentPage==="refunds"){
+ const st=genericState.refunds||{};const refundRows=findRefundRows(st.data);
+ c.innerHTML=`<div class="notice">Customer refund eligibility is limited to paid Virtual Number / OTP and Temporary Email orders where the provider has positively verified non-delivery. Provider timeouts, unknown status and missing local OTP records are not proof. Approval and processing recheck eligibility on the server before any wallet credit.</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><div><h3>Refund Centre</h3><p class="muted">Review requests, reject ineligible requests, and process approved eligible refunds. Every operation is owner-authorized and audited.</p></div><button class="btn primary" id="refundReload" ${st.loading?'disabled':''}>↻ Load / Refresh</button></div>
+ ${st.loading?'<div class="notice">Loading refund records…</div>':''}${st.error?`<div class="notice bad">${esc(st.error)}</div>`:''}
+ ${st.data!==undefined?`<div class="notice good">Refund overview loaded from get_owner_refund_overview().</div>`:'<div class="empty">Refund records have not been loaded.</div>'}
+ ${refundRows.length?`<div class="tablewrap"><table><thead><tr><th>Refund</th><th>Customer</th><th>Order</th><th>Amount</th><th>Status</th><th>Reason</th><th>Actions</th></tr></thead><tbody>${refundRows.map(r=>`<tr><td>${esc(r.id||'—')}</td><td>${esc(r.user_id||'—')}</td><td>${esc(r.order_id||'—')}</td><td>₦${Number(r.amount||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${esc(r.status||'—')}</td><td>${esc(r.reason||'—')}</td><td><div class="row">${r.status==='requested'?`<button class="btn primary" data-refund-review="approved" data-refund-id="${esc(r.id)}">Approve (server checks evidence)</button><button class="btn" data-refund-review="rejected" data-refund-id="${esc(r.id)}">Reject</button>`:''}${r.status==='approved'?`<button class="btn primary" data-refund-process="${esc(r.id)}">Process wallet refund</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`:st.data!==undefined?renderDataExplorer(st.data):''}
+ </div><div class="notice">The browser never credits wallets directly. The server rechecks the order category, paid status, amount and provider non-delivery evidence, then credits the wallet atomically with a duplicate-protected ledger reference.</div>`;
+ document.getElementById('refundReload')?.addEventListener('click',()=>loadGeneric('refunds',dataPages.refunds.rpc,dataPages.refunds.args));
+ c.querySelectorAll('[data-refund-review]').forEach(b=>b.addEventListener('click',()=>reviewRefund(b.dataset.refundId,b.dataset.refundReview)));
+ c.querySelectorAll('[data-refund-process]').forEach(b=>b.addEventListener('click',()=>processRefund(b.dataset.refundProcess)));
+ if(st.data===undefined&&!st.loading&&!st.error)loadGeneric('refunds',dataPages.refunds.rpc,dataPages.refunds.args);
+ } else if(dataPages[currentPage]){
+ const cfg=dataPages[currentPage], st=genericState[currentPage]||{};
+ const sectionOffset=genericOffsets[currentPage]||0;
+ const sectionRows=firstReturnedArray(st.data);
+ const canPageForward=PAGED_OWNER_SECTIONS.has(currentPage)&&sectionRows.length===OWNER_PAGE_SIZE;
+ c.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><h3>${esc(title)}</h3><p class="muted">${esc(cfg.desc)}</p></div><button class="btn primary" id="sectionReload" ${st.loading?'disabled':''}>↻ Load / Refresh</button></div>
+ ${st.loading?'<div class="notice">Loading live records from Supabase…</div>':''}${st.error?`<div class="notice">Could not load this section: ${esc(st.error)}</div>`:''}
+ ${st.data!==undefined?`<div class="notice good">Supabase returned data from ${esc(st.rpc||cfg.rpc)}. Sensitive-looking fields are hidden automatically.</div>${renderDataExplorer(st.data)}`:'<div class="empty">Select Load / Refresh to retrieve current records. No sample data is displayed.</div>'}
+ ${PAGED_OWNER_SECTIONS.has(currentPage)?`<div class="row" style="justify-content:space-between;margin-top:12px"><span class="muted">Page offset ${sectionOffset} · page size ${OWNER_PAGE_SIZE}</span><div class="row"><button class="btn" id="genericPrev" ${sectionOffset<=0||st.loading?'disabled':''}>Previous</button><button class="btn" id="genericNext" ${!canPageForward||st.loading?'disabled':''}>Next</button></div></div>`:''}
+ </div><div class="notice">Write controls for this area will be enabled only after the matching secure backend operation is confirmed. This avoids exposing incomplete or unsafe financial/provider actions.</div>`;
+ document.getElementById('sectionReload')?.addEventListener('click',()=>{genericOffsets[currentPage]=0;loadGeneric(currentPage,cfg.rpc,cfg.args)});
+ document.getElementById('genericPrev')?.addEventListener('click',()=>{genericOffsets[currentPage]=Math.max(0,sectionOffset-OWNER_PAGE_SIZE);loadGeneric(currentPage,cfg.rpc,cfg.args)});
+ document.getElementById('genericNext')?.addEventListener('click',()=>{if(canPageForward){genericOffsets[currentPage]=sectionOffset+OWNER_PAGE_SIZE;loadGeneric(currentPage,cfg.rpc,cfg.args)}});
+ if(st.data===undefined&&!st.loading&&!st.error)loadGeneric(currentPage,cfg.rpc,cfg.args);
+ }
+}
+
+
+function findRefundRows(data){
+ if(!data||typeof data!=='object')return [];
+ if(Array.isArray(data))return data.filter(x=>x&&typeof x==='object'&&('id' in x)&&('status' in x));
+ if(Array.isArray(data.refunds))return data.refunds.filter(x=>x&&typeof x==='object'&&('id' in x));
+ for(const [k,v] of Object.entries(data)){if(/refund/i.test(k)&&Array.isArray(v))return v.filter(x=>x&&typeof x==='object'&&('id' in x));}
+ for(const v of Object.values(data)){const found=findRefundRows(v);if(found.length)return found;}
+ return [];
+}
+async function reviewRefund(refundId,decision){
+ const note=prompt(decision==='approved'?'Optional approval note:':'Reason for rejecting this refund (recommended):');
+ if(note===null)return;
+ if(!confirm(decision==='approved'?'Approve this refund request? The server will verify category, payment and provider non-delivery evidence.':'Reject this refund request?'))return;
+ try{const {data,error}=await sb.rpc('owner_review_refund',{p_refund_id:refundId,p_decision:decision,p_admin_note:note.trim()||null});if(error)throw new Error(error.message);alert('Refund '+decision+' successfully.');await loadGeneric('refunds',dataPages.refunds.rpc,dataPages.refunds.args);}
+ catch(e){alert('Refund review was not completed: '+(e.message||String(e)));}
+}
+async function processRefund(refundId){
+ if(!confirm('Process this approved refund? The server will revalidate eligibility and credit the customer wallet atomically.'))return;
+ try{const {data,error}=await sb.rpc('owner_process_refund',{p_refund_id:refundId});if(error)throw new Error(error.message);alert(data?.duplicate?'This refund was already completed; no second credit was made.':'Refund processed successfully.');await loadGeneric('refunds',dataPages.refunds.rpc,dataPages.refunds.args);}
+ catch(e){alert('Refund processing was blocked: '+(e.message||String(e)));}
+}
+
+function safeDisplayValue(key,value){
+ if(/(secret|token|api.?key|password|credential.?value|authorization|private.?key|access.?key)/i.test(String(key||'')))return '[REDACTED]';
+ if(value===null||value===undefined)return '—';
+ if(typeof value==='object')return Array.isArray(value)?`[${value.length} items]`:'[Object]';
+ if(typeof value==='boolean')return value?'Yes':'No';
+ const textValue=String(value);
+ if(/\bBearer\s+\S+/i.test(textValue)||/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/.test(textValue)||/(?:api[_-]?key|access[_-]?token|secret)\s*[:=]\s*[^\s,;]{8,}/i.test(textValue))return '[REDACTED — sensitive-looking value]';
+ return textValue;
+}
+function renderArrayTable(name,rows){
+ const sample=rows.find(x=>x&&typeof x==='object'&&!Array.isArray(x));
+ if(!sample)return `<div class="card" style="margin-top:12px"><h4>${esc(name)}</h4><div class="muted">${rows.length} item(s)</div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(JSON.stringify(rows.slice(0,100).map(x=>safeDisplayValue('',x)),null,2))}</pre></div>`;
+ const keys=Object.keys(sample).slice(0,12);
+ return `<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(name)}</h3><span class="status">${rows.length} records</span></div><div class="tablewrap" style="margin-top:10px"><table><thead><tr>${keys.map(k=>`<th>${esc(k.replace(/_/g,' '))}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,100).map(row=>`<tr>${keys.map(k=>`<td style="max-width:300px;overflow-wrap:anywhere;white-space:pre-wrap">${esc(safeDisplayValue(k,row?.[k]))}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${keys.length}" class="empty">No records.</td></tr>`}</tbody></table></div>${rows.length>100?'<p class="muted">Showing the first 100 records returned by the backend.</p>':''}</div>`;
+}
+function renderDataExplorer(data){
+ if(data===null||data===undefined)return '<div class="empty">The backend returned no data.</div>';
+ if(Array.isArray(data))return renderArrayTable('Returned records',data);
+ if(typeof data!=='object')return `<div class="card"><div class="metric">${esc(safeDisplayValue('',data))}</div></div>`;
+ const entries=Object.entries(data),arrays=entries.filter(([,v])=>Array.isArray(v)),scalars=entries.filter(([,v])=>v===null||['string','number','boolean'].includes(typeof v));
+ const metrics=scalars.map(([k,v])=>`<div class="card"><div class="muted">${esc(k.replace(/_/g,' '))}</div><div style="font-size:16px;font-weight:700;margin-top:7px;overflow-wrap:anywhere">${esc(safeDisplayValue(k,v))}</div></div>`).join('');
+ const tables=arrays.map(([k,v])=>renderArrayTable(k.replace(/_/g,' '),v)).join('');
+ const nested=entries.filter(([,v])=>v&&typeof v==='object'&&!Array.isArray(v)).map(([k,v])=>`<details class="card" style="margin-top:12px"><summary>${esc(k.replace(/_/g,' '))}</summary>${renderDataExplorer(v)}</details>`).join('');
+ const unknown=entries.filter(([,v])=>!Array.isArray(v)&&!(v&&typeof v==='object')&&!(v===null||['string','number','boolean'].includes(typeof v)));
+ return `${metrics?`<div class="grid" style="margin-top:12px">${metrics}</div>`:''}${tables}${nested}${unknown.length?`<div class="card" style="margin-top:12px"><h3>Additional returned fields</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(JSON.stringify(redactProviderSecrets(Object.fromEntries(unknown)),null,2))}</pre></div>`:''}`;
+}
+
+function redactProviderSecrets(value,key=''){
+ if(/(secret|token|api.?key|password|credential.?value|authorization|private.?key|access.?key)/i.test(String(key)))return '[REDACTED]';
+ if(Array.isArray(value))return value.map(v=>redactProviderSecrets(v));
+ if(value&&typeof value==='object'){const out={};for(const [k,v] of Object.entries(value)){out[k]=redactProviderSecrets(v,k);}return out;}
+ if(typeof value==='string'){
+  if(/\bBearer\s+\S+/i.test(value)||/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/.test(value)||/(?:api[_-]?key|access[_-]?token|secret)\s*[:=]\s*[^\s,;]{8,}/i.test(value))return '[REDACTED — sensitive-looking value]';
+ }
+ return value;
+}
+function providerArrays(root,names){
+ if(!root||typeof root!=='object')return [];
+ const wanted=new Set(names.map(x=>x.toLowerCase()));
+ const queue=[root];let depth=0;
+ while(queue.length&&depth++<100){const obj=queue.shift();if(!obj||typeof obj!=='object')continue;
+  for(const [k,v] of Object.entries(obj)){if(wanted.has(k.toLowerCase())&&Array.isArray(v))return v;if(v&&typeof v==='object')queue.push(v);}
+ }
+ return [];
+}
+
+const PROVIDER_MANAGER_FUNCTION='provider-manager';
+let providerManagerData=null,providerManagerLoading=false,providerManagerError='';
+const providerTestResults={};
+function providerManagerInvoke(action,payload={}){
+ return sb.functions.invoke(PROVIDER_MANAGER_FUNCTION,{body:{action,...payload}}).then(({data,error})=>{
+  if(error)throw new Error(error.message||'Provider manager request failed.');
+  if(data?.success===false)throw new Error(data.message||'Provider manager rejected the request.');
+  return data;
+ });
+}
+function providerRowsFromManager(){
+ const root=providerManagerData||{};
+ return providerArrays(root,['providers','configs','provider_configs','configurations']);
+}
+function providerCredentialsFromManager(){
+ return providerArrays(providerManagerData||{},['credentials','provider_credentials']);
+}
+function resolveProviderConfig(def,configs){
+ return configs.find(x=>def.aliases.includes(String(x.provider_key||x.key||'').toLowerCase()));
+}
+function activeProviderKey(def,configs){
+ const found=resolveProviderConfig(def,configs);
+ return found?.provider_key||def.key;
+}
+async function loadProviderManager(){
+ if(!sb||!ownerVerified||providerManagerLoading)return;
+ providerManagerLoading=true;providerManagerError='';render();
+ try{
+  const result=await providerManagerInvoke('list');
+  if(!result||typeof result!=='object')throw new Error('Unexpected provider-manager list response.');
+  providerManagerData=result;
+ }catch(e){providerManagerError=e.message||String(e);}
+ finally{providerManagerLoading=false;render();}
+}
+async function saveProviderConfig(key,button){
+ const def=providers.find(p=>p.key===key);if(!def)return;
+ const configs=providerRowsFromManager();const old=resolveProviderConfig(def,configs);
+ const providerKey=old?.provider_key||def.key;
+ const baseUrl=document.getElementById('pm-url-'+key).value.trim();
+ const environment=document.getElementById('pm-env-'+key).value;
+ const category=document.getElementById('pm-category-'+key).value;
+ const displayName=document.getElementById('pm-name-'+key).value.trim()||def.name;
+ const enabled=document.getElementById('pm-enabled-'+key).checked;
+ const priority=Math.max(0,parseInt(document.getElementById('pm-priority-'+key).value||'100',10));
+ const secret=document.getElementById('pm-key-'+key).value;
+ const changed=!!secret || !old || baseUrl!==(old.base_url||'') || environment!==(old.environment||'test') || category!==(old.category||'other');
+ if(enabled && (!old || !old.is_enabled) && providerTestResults[providerKey]!==true){
+  showProviderMessage('Save the configuration with Enable switched off, then test the saved connection. Enable it only after the server reports a successful test.','bad');return;
+ }
+ if(enabled && changed && providerTestResults[providerKey]!==true){
+  showProviderMessage('A provider URL, environment or key has changed. Save it disabled, run a fresh connection test, then enable it.','bad');return;
+ }
+ if(!baseUrl){showProviderMessage('Enter the provider API base URL before saving this provider.','bad');return;}
+ button.disabled=true;
+ try{
+  await providerManagerInvoke('save_config',{provider_key:providerKey,display_name:displayName,category,base_url:baseUrl,environment,is_enabled:enabled,priority,public_config:{}});
+  if(secret){
+   await providerManagerInvoke('save_credential',{provider_key:providerKey,credential_key:'api_key',secret,description:def.name+' API key'});
+   document.getElementById('pm-key-'+key).value='';
+  }
+  showProviderMessage(def.name+' configuration saved. '+(secret?'The API key was submitted to the server-side Vault manager and cleared from this form.':'No new API key was submitted.'),'good');
+  await loadProviderManager();
+ }catch(e){showProviderMessage('Save failed: '+(e.message||String(e)),'bad');}
+ finally{button.disabled=false;}
+}
+function showProviderMessage(message,type){const el=document.getElementById('providerManagerMessage');if(el){el.className='notice '+(type||'');el.textContent=message;}}
+async function testProviderConnection(key,button){
+ const def=providers.find(p=>p.key===key);if(!def)return;
+ const configs=providerRowsFromManager();const providerKey=activeProviderKey(def,configs);
+ button.disabled=true;showProviderMessage('Testing '+def.name+' through the server-side provider manager…','');
+ try{
+  const result=await providerManagerInvoke('test_connection',{provider_key:providerKey});
+  const confirmed=result?.success===true || result?.connected===true || result?.status==='success';
+  providerTestResults[providerKey]=confirmed;
+  if(confirmed){showProviderMessage(def.name+' connection test explicitly succeeded according to the server response. Review the provider logs before enabling live fulfilment.','good');}
+  else{showProviderMessage(def.name+' returned a response, but the server did not explicitly confirm success. It remains unverified. '+(result?.message||''),'bad');}
+  await loadProviderManager();
+ }catch(e){providerTestResults[providerKey]=false;showProviderMessage(def.name+' connection test failed or is not implemented: '+(e.message||String(e)),'bad');}
+ finally{button.disabled=false;}
+}
+function renderProviderManager(){
+ const configs=providerRowsFromManager();const credentials=providerCredentialsFromManager();
+ const cards=providers.map(def=>{
+  const cfg=resolveProviderConfig(def,configs);const key=cfg?.provider_key||def.key;
+  const cred=credentials.find(x=>x.provider_key===key&&(!x.credential_key||x.credential_key==='api_key'));
+  const test=providerTestResults[key]===true?'Test succeeded this session':(providerTestResults[key]===false?'Test not successful':'Not tested in this session');
+  const enabled=cfg?.is_enabled===true;
+  return `<div class="card provider-editor"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${esc(def.name)}</h3><small class="muted">${esc(def.services)}<br>Provider key: ${esc(key)}</small></div><span class="status ${enabled?'good':''}">${enabled?'Enabled':'Disabled / not enabled'}</span></div>
+   <div class="muted small" style="margin:9px 0">Credential reference: <strong>${cred?'Present (value hidden)':'Not confirmed'}</strong> · ${esc(test)}</div>
+   <label>API base URL</label><input class="field" id="pm-url-${def.key}" type="url" value="${esc(cfg?.base_url||def.baseUrl)}" placeholder="https://provider.example/api">
+   <div class="formgrid"><div><label>Environment</label><select class="field" id="pm-env-${def.key}"><option value="test" ${(cfg?.environment||'test')==='test'?'selected':''}>Test / Sandbox</option><option value="live" ${(cfg?.environment||'test')==='live'?'selected':''}>Live / Production</option></select></div>
+   <div><label>Category</label><select class="field" id="pm-category-${def.key}">${[['other','Other'],['payments','Payments'],['virtual_numbers','Virtual Numbers'],['sms','SMS'],['email','Email']].map(([v,l])=>`<option value="${v}" ${(cfg?.category||def.category)===v?'selected':''}>${l}</option>`).join('')}</select></div>
+   <div><label>Display name</label><input class="field" id="pm-name-${def.key}" value="${esc(cfg?.display_name||def.name)}"></div>
+   <div><label>Priority</label><input class="field" id="pm-priority-${def.key}" type="number" min="0" value="${esc(cfg?.priority??(providers.indexOf(def)+1))}"></div></div>
+   <label>API key (write-only — never displayed again)</label><input class="field" id="pm-key-${def.key}" type="password" autocomplete="new-password" placeholder="Paste API key here; leave blank to keep existing key">
+   <label class="row"><input id="pm-enabled-${def.key}" type="checkbox" ${enabled?'checked':''}> Enable provider configuration (only after a successful server-side test)</label>
+   <div class="row" style="margin-top:10px"><button class="btn primary" data-provider-save="${def.key}">Save configuration / API key</button><button class="btn" data-provider-test="${def.key}">Test connection</button></div>
+  </div>`;
+ }).join('');
+ const logs=providerArrays(providerData,['logs','provider_api_logs','api_logs','recent_logs']);
+ return `<div class="notice">API keys are sent only to the existing server-side <strong>provider-manager</strong> function. Secret values are never read back into this page. A configured key, enabled flag, successful connection test and successful fulfilment are four different states. AccessVTU remains the Airtime + Cable TV provider; Owlet and Exo Booster remain separate boosting entries until their relationship is confirmed.</div>
+ ${providerManagerError?`<div class="notice bad">Provider manager: ${esc(providerManagerError)}</div>`:''}
+ ${providerManagerLoading?'<div class="notice">Loading saved provider configurations…</div>':''}
+ ${providerManagerData?'<div class="notice good">Provider manager list action returned saved configuration metadata. Secret values are not displayed.</div>':''}
+ <div id="providerManagerMessage" class="notice" role="status">Enter API keys in the relevant provider card. Do not paste a Supabase service-role key here.</div>
+ <div class="sectiongrid">${cards}</div>
+ <div class="card" style="margin-top:13px"><div class="row" style="justify-content:space-between"><h3>Provider API logs</h3><button class="btn" id="providerRefreshLogs">Refresh provider data</button></div>
+ ${logs.length?renderArrayTable('Recent API log records',logs.slice(0,100)):'<p class="muted">No provider API logs were returned by the overview RPC. A log entry is not proof that an order was fulfilled.</p>'}</div>`;
+}
+async function loadProviderOverview(){
+ if(!sb||!ownerVerified||providerLoading)return;
+ providerLoading=true;providerError='';render();
+ try{const {data,error}=await sb.rpc('get_provider_management_overview');if(error)throw new Error(error.message);const result=typeof data==='string'?JSON.parse(data):data;if(!result||typeof result!=='object')throw new Error('Unexpected response from get_provider_management_overview().');providerData=result;}
+ catch(e){providerError=e.message||String(e);}
+ finally{providerLoading=false;render();}
+}
+
+async function loadWalletCurrencyBalances(){
+ if(!sb||!ownerVerified||walletCurrencyLoading)return;
+ walletCurrencyLoading=true;walletCurrencyError="";render();
+ try{
+  const {data,error}=await sb.rpc("get_owner_wallet_balances_by_currency");
+  if(error)throw new Error(error.message);
+  walletCurrencyData=typeof data==="string"?JSON.parse(data):data;
+ }catch(e){walletCurrencyError=e.message||String(e);}
+ finally{walletCurrencyLoading=false;render();}
+}
+
+function firstReturnedArray(data){
+ if(Array.isArray(data))return data;
+ if(data&&typeof data==='object'){for(const value of Object.values(data)){const found=firstReturnedArray(value);if(found.length)return found;}}
+ return [];
+}
+async function loadGeneric(page,rpc,args){
+ if(!sb||!ownerVerified)return;
+ const st=genericState[page]||(genericState[page]={});st.loading=true;st.error='';st.rpc=rpc;render();
+ const callArgs={...(args||{})};
+ if(PAGED_OWNER_SECTIONS.has(page)){callArgs.p_limit=OWNER_PAGE_SIZE;callArgs.p_offset=genericOffsets[page]||0;}
+ try{const {data,error}=await sb.rpc(rpc,callArgs);if(error)throw new Error(error.message);st.data=typeof data==='string'?JSON.parse(data):data;}
+ catch(e){st.error=e.message||String(e);}
+ finally{st.loading=false;render();}
+}
+
+async function loadAuditLogs(){
+ if(!sb||!ownerVerified||auditLoading)return;
+ auditLoading=true;auditError="";render();
+ try{
+  const {data,error}=await sb.rpc("get_owner_audit_logs",{p_limit:50,p_offset:auditOffset});
+  if(error)throw new Error(error.message);
+  const result=typeof data==="string"?JSON.parse(data):data;
+  if(!result||typeof result!=="object"||!Array.isArray(result.logs))throw new Error("Unexpected response from get_owner_audit_logs(). Expected an object containing total_logs and logs.");
+  auditData=result;
+ }catch(e){auditError=e.message||String(e);}
+ finally{auditLoading=false;render();}
+}
+
+async function loadCustomers(){
+ if(!sb||!ownerVerified||customerLoading)return;customerLoading=true;customerError="";render();
+ try{const {data,error}=await sb.rpc("get_owner_customer_management",{p_limit:50,p_offset:customerOffset});if(error)throw new Error(error.message);const d=typeof data==="string"?JSON.parse(data):data;if(!d||!Array.isArray(d.customers))throw new Error("Unexpected response from get_owner_customer_management().");customerData=d;}
+ catch(e){customerError=e.message||String(e);}
+ finally{customerLoading=false;render();}
+}
+async function loadCustomerSearch(){
+ if(!sb||!ownerVerified||customerLoading)return;customerLoading=true;customerError="";render();
+ try{const {data,error}=await sb.rpc("owner_search_customers",{p_search:customerSearch,p_limit:100});if(error)throw new Error(error.message);const rows=typeof data==="string"?JSON.parse(data):data;if(!Array.isArray(rows))throw new Error("Unexpected response from owner_search_customers().");customerData={...(customerData||{}),customers:rows};}
+ catch(e){customerError=e.message||String(e);}
+ finally{customerLoading=false;render();}
+}
+async function loadCustomerActivity(id){
+ customerError="";customerActivity=null;customerLoading=true;render();
+ try{const {data,error}=await sb.rpc("get_owner_customer_activity",{p_customer_id:id,p_limit:50});if(error)throw new Error(error.message);customerActivity=typeof data==="string"?JSON.parse(data):data;}
+ catch(e){customerError=e.message||String(e);}
+ finally{customerLoading=false;render();}
+}
+async function updateCustomerStatus(id,status){
+ if(customerActionBusy)return;const reason=prompt(status==='suspended'?'Reason for suspending this customer (required):':'Reason for reactivating this customer (optional):');
+ if(reason===null)return;if(status==='suspended'&&!reason.trim()){alert('A reason is required before suspending a customer.');return;}
+ const confirmText=status==='suspended'?'Suspend this customer account?':'Reactivate this customer account?';if(!confirm(confirmText+' This action will be recorded in the audit log.'))return;
+ customerActionBusy=true;customerError='';render();
+ try{const {data,error}=await sb.rpc('owner_update_customer_status',{p_customer_id:id,p_account_status:status,p_reason:reason.trim()||null});if(error)throw new Error(error.message);alert('Customer status updated successfully.');customerData=null;customerSearch='';customerOffset=0;await loadCustomers();}
+ catch(e){customerError=e.message||String(e);render();}
+ finally{customerActionBusy=false;}
+}
+async function loadOverview(){
+ if(!sb||!ownerVerified||overviewLoading)return;
+ overviewLoading=true;overviewError="";render();
+ try{
+  const {data,error}=await sb.rpc("get_owner_dashboard_overview");
+  if(error)throw new Error(error.message);
+  const result=typeof data==="string"?JSON.parse(data):data;
+  if(!result||typeof result!=="object"||Array.isArray(result))throw new Error("Unexpected response format from get_owner_dashboard_overview().");
+  const required=["total_customers","total_orders","pending_orders","total_payments","verified_payments","verified_payment_value","total_wallet_balance","total_suppliers","active_suppliers","total_support_tickets","total_owner_products","total_supplier_products","enabled_service_categories","recent_activity"];
+  const missing=required.filter(k=>!(k in result));
+  if(missing.length)throw new Error("Dashboard response is missing fields: "+missing.join(", "));
+  overviewData=result;
+ }catch(e){overviewError=e.message||String(e);}
+ finally{overviewLoading=false;render();}
+}
+async function verifyOwner(session){
+ const {data,error}=await sb.rpc("is_owner");
+ if(error) throw new Error("Owner authorization check failed: "+error.message);
+ if(data!==true) throw new Error("This account is not authorized as the project owner.");
+ ownerVerified=true;
+ document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden");render();loadOverview();
+}
+let initPromise=null;
+async function init(){
+ if(sb)return sb;
+ if(initPromise)return initPromise;
+ initPromise=(async()=>{
+  try{
+   if(!window.supabase) throw new Error("The Supabase sign-in library did not load. Check your internet connection, then reload this page.");
+   if(!SUPABASE_URL.startsWith("https://")||SUPABASE_ANON_KEY.includes("PASTE_")) throw new Error("Supabase setup is incomplete. The project URL or publishable key is missing.");
+   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   const {data,error}=await sb.auth.getSession();
+   if(error) throw error;
+   if(data.session){try{await verifyOwner(data.session)}catch(e){await sb.auth.signOut();setMsg("loginMsg",e.message||"Owner verification failed.")}}
+   sb.auth.onAuthStateChange(async(event)=>{if(event==="SIGNED_OUT"){ownerVerified=false;overviewData=null;overviewError="";document.getElementById("app").classList.add("hidden");document.getElementById("login").classList.remove("hidden")}});
+   return sb;
+  }catch(e){sb=null;initPromise=null;setMsg("loginMsg",e.message||"Could not initialize secure sign-in.");throw e;}
+ })();
+ return initPromise;
+}
+document.getElementById("loginBtn").addEventListener("click",async()=>{
+ const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
+ if(!email||!password){setMsg("loginMsg","Enter your email and password.");return;}
+ const btn=document.getElementById("loginBtn");btn.disabled=true;btn.textContent="Connecting…";setMsg("loginMsg","Connecting securely to Supabase…");
+ try{
+  await init();
+  btn.textContent="Signing in…";setMsg("loginMsg","Checking your owner account…");
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  if(!data.session)throw new Error("Supabase did not return a sign-in session. Please try again.");
+  await verifyOwner(data.session);setMsg("loginMsg","");
+ }catch(e){setMsg("loginMsg",e.message||"Sign-in failed. Please reload and try again.");}
+ finally{btn.disabled=false;btn.textContent="Sign in securely";}
+});
+init().catch(()=>{});
+document.getElementById("logoutBtn").addEventListener("click",async()=>{if(sb)await sb.auth.signOut()});
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(!b)return;currentPage=b.dataset.page;render();if(currentPage==="overview"&&!overviewData)loadOverview();else if(currentPage==="audit"&&!auditData&&!auditLoading&&!auditError)loadAuditLogs();else if((currentPage==="providers"||currentPage==="api")){if(!providerManagerData&&!providerManagerLoading&&!providerManagerError)loadProviderManager();if(!providerData&&!providerLoading&&!providerError)loadProviderOverview()}});
+document.getElementById("refreshBtn").addEventListener("click",()=>{if(currentPage==="overview"){overviewData=null;overviewError="";loadOverview()}else if(currentPage==="customers"){customerData=null;customerActivity=null;customerError="";customerOffset=0;customerSearch="";loadCustomers()}else if(currentPage==="audit"){auditData=null;auditError="";auditOffset=0;loadAuditLogs()}else if(currentPage==="providers"||currentPage==="api"){providerData=null;providerError="";providerManagerData=null;providerManagerError="";loadProviderOverview();loadProviderManager()}else if(dataPages[currentPage]){const cfg=dataPages[currentPage];genericOffsets[currentPage]=0;loadGeneric(currentPage,cfg.rpc,cfg.args)}else{render()}});
+init();
+</script>
+</body>
+</html>
